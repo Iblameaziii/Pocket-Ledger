@@ -113,12 +113,12 @@ button, input, select, textarea { touch-action: manipulation; }
 .menu-btn span{display:block;width:18px;height:2px;background:var(--txt);border-radius:2px;}
 .page-title{font-size:18px;font-weight:700;letter-spacing:-0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .sync-badge{font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:5px 9px;border-radius:99px;white-space:nowrap;}
-.refresh-btn{
+.refresh-btn, .lock-btn{
   height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line);
   background:var(--panel);color:var(--txt);font:inherit;font-size:12px;font-weight:700;
   cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s;
 }
-.refresh-btn:active{background:var(--panel2);transform:scale(.96);}
+.refresh-btn:active, .lock-btn:active{background:var(--panel2);transform:scale(.96);}
 .refresh-btn.spinning .ref-icon{display:inline-block;animation:spinIcon .6s linear infinite;}
 @keyframes spinIcon{to{transform:rotate(360deg);}}
 
@@ -355,6 +355,72 @@ input[type=number]{-moz-appearance:textfield}
 .toggle-row span{font-size:14px;font-weight:600;}
 .toggle-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--txt);cursor:pointer;}
 .info-box{background:var(--panel2);border-radius:10px;padding:12px;font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px;}
+
+/* ---------- Passcode + Face ID Lock Screen (Reference Layout) ---------- */
+.lock-backdrop{
+  position:fixed;inset:0;z-index:1250;background:var(--bg);
+  display:none;align-items:center;justify-content:center;padding:24px 20px;
+  opacity:0;transform:scale(0.985);
+  transition:opacity .28s ease, transform .28s cubic-bezier(.22,.8,.36,1);
+}
+.lock-backdrop.open{
+  display:flex;opacity:1;transform:scale(1);
+}
+.lock-card{
+  width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.lock-brand{
+  display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:26px;
+}
+.lock-mark{
+  width:56px;height:56px;border-radius:16px;background:var(--panel);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+}
+.lock-brand-name{
+  font-size:20px;font-weight:800;letter-spacing:-0.4px;color:var(--txt);
+}
+.lock-heading{
+  font-size:18px;font-weight:700;color:var(--txt);margin:0 0 16px;letter-spacing:-0.2px;
+}
+.pin-boxes{
+  display:grid;grid-template-columns:repeat(4, 54px);gap:12px;justify-content:center;
+  margin-bottom:14px;
+}
+.pin-box{
+  width:54px;height:58px;border-radius:12px;
+  border:1.5px solid var(--line);background:var(--panel);color:var(--txt);
+  font:800 24px/1 system-ui,-apple-system,sans-serif;text-align:center;
+  outline:none;caret-color:var(--txt);transition:border-color .15s ease, background .15s ease;
+}
+.pin-box:focus{
+  border-color:var(--txt);background:var(--panel2);
+}
+.pin-box.filled{
+  border-color:var(--txt);
+}
+.pin-boxes.shake{
+  animation:pinShake .32s ease;
+}
+@keyframes pinShake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-7px);}
+  75%{transform:translateX(7px);}
+}
+.lock-err{
+  font-size:12.5px;color:#ff7b7b;min-height:18px;margin-bottom:18px;line-height:1.35;
+}
+.faceid-trigger{
+  background:transparent;border:0;color:var(--txt);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:12px;margin-bottom:26px;transition:background .15s ease;
+}
+.faceid-trigger:hover{background:var(--panel);}
+.faceid-trigger span{font-size:12px;color:var(--muted);font-weight:600;}
+.forgot-pin-btn{
+  background:transparent;border:0;color:#7aa2ff;font:inherit;font-size:14px;font-weight:700;
+  cursor:pointer;padding:6px 10px;
+}
+.forgot-pin-btn:hover{text-decoration:underline;}
 
 .pdf-range-box{
   background:var(--panel2);border:1px solid var(--line);border-radius:12px;
@@ -617,7 +683,7 @@ input[type=number]{-moz-appearance:textfield}
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  #splash, .drawer-backdrop, .drawer, .header, main, section, .pdf-modal-bar {
+  #splash, .drawer-backdrop, .drawer, .lock-backdrop, .header, main, section, .pdf-modal-bar {
     display: none !important;
   }
   .pdf-modal-backdrop,
@@ -691,6 +757,7 @@ input[type=number]{-moz-appearance:textfield}
     <button class="nav-item" data-view="transactions">Transactions</button>
     <button class="nav-item" data-view="sync">Cloud Sync</button>
     <button class="nav-item" data-view="io">Import / Export</button>
+    <button class="nav-item" data-view="settings">Settings</button>
   </div>
   <div class="drawer-bottom">
     <label for="cur">Currency <input id="cur" type="text" maxlength="4" value="$"></label>
@@ -707,6 +774,7 @@ input[type=number]{-moz-appearance:textfield}
     <div class="page-title" id="pageTitle">Dashboard</div>
   </div>
   <div class="header-right">
+    <button type="button" class="lock-btn" id="lockNowBtn" style="display:none;" aria-label="Lock Pocket Ledger">Lock</button>
     <button type="button" class="refresh-btn" id="refreshBtn" aria-label="Refresh balances and sync">
       <span class="ref-icon" aria-hidden="true">↻</span>
       <span>Refresh</span>
@@ -912,6 +980,78 @@ input[type=number]{-moz-appearance:textfield}
   </div>
 </section>
 
+<!-- VIEW 5: SETTINGS (PIN & FACE ID) -->
+<section id="view-settings" class="view">
+  <div class="panel">
+    <div class="lbl" style="margin-bottom:12px;">App Lock &amp; Security</div>
+
+    <div class="toggle-row">
+      <span>Face ID Lock (Passkey)</span>
+      <input type="checkbox" id="faceIdToggle">
+    </div>
+
+    <div class="toggle-row">
+      <span>PIN Lock Enabled</span>
+      <input type="checkbox" id="pinLockToggle">
+    </div>
+
+    <label class="field-label" for="newPinInput">Set / Change 4-Digit PIN</label>
+    <input type="password" id="newPinInput" class="text-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Enter 4 digits (e.g. 1234)">
+
+    <div class="btn-stack">
+      <button type="button" id="savePinBtn" class="btn-solid">Save / Change PIN</button>
+      <button type="button" id="disablePinBtn" class="btn-outline">Remove PIN</button>
+      <button type="button" id="testLockBtn" class="btn-outline">Lock App Now</button>
+    </div>
+    <div class="hint" id="securityHint">PINs are salted &amp; SHA-256 hashed locally in this browser—no backend required.</div>
+    <div class="info-box">
+      Stored locally on this device only. If you forget your PIN on the lock screen, you can verify with <strong>Face ID</strong> to set a new PIN or reset the PIN directly.
+    </div>
+  </div>
+</section>
+
+<!-- Passcode + Face ID Lock Screen -->
+<div class="lock-backdrop" id="lockBackdrop" role="dialog" aria-modal="true" aria-labelledby="lockHeading">
+  <div class="lock-card">
+    <div class="lock-brand">
+      <div class="lock-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <rect x="4" y="5" width="16" height="14" rx="3"></rect>
+          <path d="M8 9h8M8 13h5"></path>
+        </svg>
+      </div>
+      <div class="lock-brand-name">Pocket Ledger</div>
+    </div>
+
+    <h2 class="lock-heading" id="lockHeading">Enter Passcode</h2>
+
+    <div class="pin-boxes" id="pinBoxes" role="group" aria-label="4-digit passcode">
+      <input type="password" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+      <input type="password" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 2">
+      <input type="password" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 3">
+      <input type="password" class="pin-box" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 4">
+    </div>
+
+    <div class="lock-err" id="lockErr"></div>
+
+    <button type="button" class="faceid-trigger" id="unlockFaceIdBtn" aria-label="Unlock with Face ID">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 5H7a2 2 0 0 0-2 2v3"></path>
+        <path d="M26 5h3a2 2 0 0 1 2 2v3"></path>
+        <path d="M10 31H7a2 2 0 0 1-2-2v-3"></path>
+        <path d="M26 31h3a2 2 0 0 0 2-2v-3"></path>
+        <path d="M13 13v2"></path>
+        <path d="M23 13v2"></path>
+        <path d="M18 13v6h-2"></path>
+        <path d="M12.5 23.5c1.5 1.8 3.5 2.5 5.5 2.5s4-.7 5.5-2.5"></path>
+      </svg>
+      <span id="faceIdLabel">Face ID</span>
+    </button>
+
+    <button type="button" class="forgot-pin-btn" id="forgotPinBtn">Forgot PIN?</button>
+  </div>
+</div>
+
 <!-- PDF Statement Preview & Print Modal (iOS Safari Friendly) -->
 <div class="pdf-modal-backdrop" id="pdfModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
   <div class="pdf-modal">
@@ -932,7 +1072,22 @@ input[type=number]{-moz-appearance:textfield}
 (function(){
   'use strict';
 
-  /* Splash Screen Controller (2 seconds total) */
+  var PASSKEY_ID_KEY = 'ledger_passkey_id_v1';
+  var FACEID_ENABLED_KEY = 'ledger_faceid_enabled';
+  var PIN_HASH_KEY = 'ledger_pin_hash_v1';
+  var PIN_ENABLED_KEY = 'ledger_pin_enabled';
+
+  function isFaceIdConfigured(){
+    return localStorage.getItem(FACEID_ENABLED_KEY) === 'true' && !!localStorage.getItem(PASSKEY_ID_KEY);
+  }
+  function isPinConfigured(){
+    return localStorage.getItem(PIN_ENABLED_KEY) === 'true' && !!localStorage.getItem(PIN_HASH_KEY);
+  }
+  function hasAnyLockConfigured(){
+    return isFaceIdConfigured() || isPinConfigured();
+  }
+
+  /* Splash Screen Controller (2 seconds total, rolls into lock if configured) */
   var splashShownAt = Date.now();
   var splashNotes = [
     "Reconciling your balances\u2026",
@@ -961,6 +1116,9 @@ input[type=number]{-moz-appearance:textfield}
     var wait = Math.max(0, 2000 - (Date.now() - splashShownAt));
     setTimeout(function(){
       s.classList.add('gone');
+      if(hasAnyLockConfigured() && typeof window.__openPocketLock === 'function'){
+        window.__openPocketLock(true);
+      }
       setTimeout(function(){
         s.classList.add('hide');
       }, 360);
@@ -976,7 +1134,6 @@ input[type=number]{-moz-appearance:textfield}
   var hasPendingPush = false;
   var syncInFlight = null;
 
-  /* Track expanded detail drawers and inline edit states by transaction ID */
   var openDetails = {};
   var editingIds = {};
 
@@ -1137,7 +1294,8 @@ input[type=number]{-moz-appearance:textfield}
     dashboard: 'Dashboard',
     transactions: 'Transactions',
     sync: 'Cloud Sync',
-    io: 'Import / Export'
+    io: 'Import / Export',
+    settings: 'Settings'
   };
 
   function openDrawer(){ drawer.classList.add('open'); backdrop.classList.add('open'); }
@@ -1192,7 +1350,6 @@ input[type=number]{-moz-appearance:textfield}
 
   $('viewAllLink').addEventListener('click', function(){ switchView('transactions'); });
 
-  /* Shared Range Evaluator for Both Transactions Tab & PDF Exporter */
   function evaluateRange(rangeMode, anchorDateStr, customStartStr, customEndStr){
     if (rangeMode === 'all') {
       return { label: 'All Time', start: null, end: null };
@@ -1403,7 +1560,6 @@ input[type=number]{-moz-appearance:textfield}
     transferMethod.style.display = curType === 'transfer' ? 'block' : 'none';
   }
 
-  /* Event Listeners */
   typeSeg.addEventListener('click', function(e){
     var btn = e.target.closest('button[data-type]');
     if(!btn) return;
@@ -1476,7 +1632,6 @@ input[type=number]{-moz-appearance:textfield}
     amountEl.focus();
   });
 
-  /* Unified Transaction Card Interaction Handler (Details Toggle, Inline Edit, Delete) */
   function handleTxContainerClick(e){
     var detailsBtn = e.target.closest('.details-btn');
     if(detailsBtn){
@@ -1566,7 +1721,6 @@ input[type=number]{-moz-appearance:textfield}
   listEl.addEventListener('input', handleTxContainerInput);
   recentListEl.addEventListener('input', handleTxContainerInput);
 
-  /* Date Steppers */
   function shiftDateInput(el, n){
     var p = el.value.split('-').map(Number);
     var dt = new Date(p[0], p[1]-1, p[2] + n);
@@ -1580,7 +1734,6 @@ input[type=number]{-moz-appearance:textfield}
   $('txPrev').addEventListener('click', function(){ shiftDateInput(txDayEl, -1); render(); });
   $('txNext').addEventListener('click', function(){ shiftDateInput(txDayEl, 1); render(); });
 
-  /* Currency */
   curInput.addEventListener('change', function(){
     state.cur = curInput.value.trim() || '$';
     curInput.value = state.cur;
@@ -1588,7 +1741,6 @@ input[type=number]{-moz-appearance:textfield}
     render();
   });
 
-  /* PDF Time Range Selector Controls */
   function updatePdfRangeUI(){
     Array.prototype.forEach.call(pdfRangeSeg.children, function(btn){
       btn.classList.toggle('active', btn.dataset.range === pdfScope);
@@ -1604,7 +1756,6 @@ input[type=number]{-moz-appearance:textfield}
     updatePdfRangeUI();
   });
 
-  /* Organized PDF Statement Export with Diagonal Watermark, Timestamps & Period Total */
   function buildPdfStatementHtml(filtered, periodMeta){
     var sIn = 0, sOut = 0;
     for(var i=0;i<filtered.length;i++){
@@ -1764,7 +1915,7 @@ input[type=number]{-moz-appearance:textfield}
     r.readAsText(f); e.target.value = '';
   });
 
-  /* Cloud Sync Logic (Persistent, Offline-Queued & Auto-Sync) */
+  /* Cloud Sync Logic */
   function saveCredsToStorage(silent){
     var tok = $('ghToken').value.trim();
     var gid = $('ghGistId').value.trim();
@@ -1908,7 +2059,6 @@ input[type=number]{-moz-appearance:textfield}
     });
   }
 
-  /* Two-Way Auto-Sync: Push queued offline changes first, or pull latest cloud state */
   function syncNow(isSilent){
     if(syncInFlight) return syncInFlight;
 
@@ -1922,23 +2072,14 @@ input[type=number]{-moz-appearance:textfield}
       return Promise.resolve(false);
     }
 
-    var task;
-    if(hasPendingPush){
-      task = pushToCloud(isSilent);
-    } else {
-      task = pullFromCloud(isSilent);
-    }
-
-    syncInFlight = task.finally(function(){
-      syncInFlight = null;
-    });
+    var task = hasPendingPush ? pushToCloud(isSilent) : pullFromCloud(isSilent);
+    syncInFlight = task.finally(function(){ syncInFlight = null; });
     return syncInFlight;
   }
 
   $('btnPush').addEventListener('click', function(){ pushToCloud(false); });
   $('btnPull').addEventListener('click', function(){ pullFromCloud(false); });
 
-  /* Refresh Button: Syncs & Re-renders */
   refreshBtn.addEventListener('click', function(){
     refreshBtn.classList.add('spinning');
     render();
@@ -1953,7 +2094,6 @@ input[type=number]{-moz-appearance:textfield}
     }
   });
 
-  /* Online / Offline Status & Auto-Sync on Startup / Reconnect */
   function updateOnlineStatus(){
     if(!navigator.onLine){
       headerStatus.textContent = hasPendingPush ? "Offline (Queued)" : "Offline";
@@ -1968,7 +2108,370 @@ input[type=number]{-moz-appearance:textfield}
   window.addEventListener('online', updateOnlineStatus);
   window.addEventListener('offline', updateOnlineStatus);
 
-  /* Register Dedicated Service Worker */
+  /* ---------- Passcode + Face ID Lock Controller ---------- */
+  var lockBackdrop = $('lockBackdrop');
+  var lockErrEl = $('lockErr');
+  var pinBoxesEl = $('pinBoxes');
+  var pinInputs = Array.prototype.slice.call(document.querySelectorAll('#pinBoxes .pin-box'));
+  var faceIdToggle = $('faceIdToggle');
+  var pinLockToggle = $('pinLockToggle');
+  var newPinInput = $('newPinInput');
+  var securityHint = $('securityHint');
+  var lockNowBtn = $('lockNowBtn');
+  var unlockFaceIdBtn = $('unlockFaceIdBtn');
+  var forgotPinBtn = $('forgotPinBtn');
+  var isLocked = false;
+
+  function bufToB64Url(buf){
+    var bytes = new Uint8Array(buf);
+    var bin = '';
+    for(var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function b64UrlToBuf(str){
+    var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    while(b64.length % 4) b64 += '=';
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out.buffer;
+  }
+
+  function randomChallenge(){
+    var arr = new Uint8Array(32);
+    crypto.getRandomValues(arr);
+    return arr;
+  }
+
+  async function hashPin(pin, saltHex){
+    var salt = saltHex;
+    if(!salt){
+      var bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      salt = Array.prototype.map.call(bytes, function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+    }
+    var enc = new TextEncoder();
+    var digest = await crypto.subtle.digest('SHA-256', enc.encode(salt + ':' + pin));
+    var hex = Array.prototype.map.call(new Uint8Array(digest), function(b){ return b.toString(16).padStart(2, '0'); }).join('');
+    return salt + ':' + hex;
+  }
+
+  async function verifyPinInput(pin){
+    var stored = localStorage.getItem(PIN_HASH_KEY);
+    if(!stored || stored.indexOf(':') === -1) return false;
+    var parts = stored.split(':');
+    var candidate = await hashPin(pin, parts[0]);
+    return candidate === stored;
+  }
+
+  function clearPinBoxes(focusFirst){
+    pinInputs.forEach(function(inp){
+      inp.value = '';
+      inp.classList.remove('filled');
+    });
+    if(focusFirst && pinInputs[0]){
+      setTimeout(function(){ pinInputs[0].focus(); }, 60);
+    }
+  }
+
+  function getEnteredPin(){
+    return pinInputs.map(function(inp){ return inp.value; }).join('');
+  }
+
+  function syncSecurityUi(){
+    var faceConfigured = isFaceIdConfigured();
+    var pinConfigured = isPinConfigured();
+    if(faceIdToggle) faceIdToggle.checked = faceConfigured;
+    if(pinLockToggle) pinLockToggle.checked = pinConfigured;
+    if(lockNowBtn) lockNowBtn.style.display = hasAnyLockConfigured() ? 'inline-flex' : 'none';
+    if(unlockFaceIdBtn){
+      unlockFaceIdBtn.style.opacity = faceConfigured ? '1' : '0.45';
+    }
+    if(pinBoxesEl){
+      pinBoxesEl.style.display = isPinConfigured() ? 'grid' : 'none';
+    }
+    if($('lockHeading')){
+      $('lockHeading').textContent = isPinConfigured() ? 'Enter Passcode' : 'Face ID Locked';
+    }
+  }
+
+  function setLocked(locked, autoFocusPin){
+    if(locked && !hasAnyLockConfigured()) return;
+    isLocked = !!locked;
+    if(lockBackdrop){
+      lockBackdrop.classList.toggle('open', isLocked);
+    }
+    if(isLocked){
+      if(lockErrEl) lockErrEl.textContent = '';
+      clearPinBoxes(!!autoFocusPin && isPinConfigured());
+    }
+  }
+  window.__openPocketLock = function(autoFocusPin){ setLocked(true, autoFocusPin); };
+
+  async function enrollFaceId(){
+    if(!window.PublicKeyCredential || !navigator.credentials){
+      alert('Face ID passkeys are not supported in this browser.');
+      return false;
+    }
+    var userId = new Uint8Array(16);
+    crypto.getRandomValues(userId);
+    var cred = await navigator.credentials.create({
+      publicKey: {
+        challenge: randomChallenge(),
+        rp: { name: 'Pocket Ledger', id: window.location.hostname },
+        user: {
+          id: userId,
+          name: 'pocket-ledger-user',
+          displayName: 'Pocket Ledger'
+        },
+        pubKeyCredParams: [
+          { type: 'public-key', alg: -7 },
+          { type: 'public-key', alg: -257 }
+        ],
+        authenticatorSelection: {
+          authenticatorAttachment: 'platform',
+          residentKey: 'preferred',
+          userVerification: 'required'
+        },
+        timeout: 60000,
+        attestation: 'none'
+      }
+    });
+    if(!cred || !cred.rawId) return false;
+    localStorage.setItem(PASSKEY_ID_KEY, bufToB64Url(cred.rawId));
+    localStorage.setItem(FACEID_ENABLED_KEY, 'true');
+    syncSecurityUi();
+    return true;
+  }
+
+  async function verifyFaceId(){
+    var rawIdB64 = localStorage.getItem(PASSKEY_ID_KEY);
+    if(!rawIdB64 || !window.PublicKeyCredential || !navigator.credentials){
+      return false;
+    }
+    var assertion = await navigator.credentials.get({
+      publicKey: {
+        challenge: randomChallenge(),
+        rpId: window.location.hostname,
+        allowCredentials: [{
+          type: 'public-key',
+          id: b64UrlToBuf(rawIdB64),
+          transports: ['internal']
+        }],
+        userVerification: 'required',
+        timeout: 60000
+      }
+    });
+    return !!(assertion && assertion.rawId);
+  }
+
+  async function submitPinIfReady(){
+    var code = getEnteredPin();
+    if(code.length < 4) return;
+    var ok = await verifyPinInput(code);
+    if(ok){
+      setLocked(false, false);
+    } else {
+      if(lockErrEl) lockErrEl.textContent = 'Incorrect PIN. Try again.';
+      if(pinBoxesEl){
+        pinBoxesEl.classList.remove('shake');
+        void pinBoxesEl.offsetWidth;
+        pinBoxesEl.classList.add('shake');
+      }
+      clearPinBoxes(true);
+    }
+  }
+
+  pinInputs.forEach(function(inp, idx){
+    inp.addEventListener('input', function(){
+      var digits = inp.value.replace(/\D/g, '');
+      inp.value = digits ? digits.slice(-1) : '';
+      inp.classList.toggle('filled', !!inp.value);
+      if(lockErrEl) lockErrEl.textContent = '';
+      if(inp.value && idx < pinInputs.length - 1){
+        pinInputs[idx + 1].focus();
+      }
+      if(idx === pinInputs.length - 1 && inp.value){
+        submitPinIfReady();
+      }
+    });
+
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Backspace' && !inp.value && idx > 0){
+        pinInputs[idx - 1].value = '';
+        pinInputs[idx - 1].classList.remove('filled');
+        pinInputs[idx - 1].focus();
+      }
+    });
+
+    inp.addEventListener('paste', function(e){
+      var text = (e.clipboardData && e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 4);
+      if(!text) return;
+      e.preventDefault();
+      for(var i = 0; i < pinInputs.length; i++){
+        pinInputs[i].value = text[i] || '';
+        pinInputs[i].classList.toggle('filled', !!pinInputs[i].value);
+      }
+      if(text.length === 4){
+        submitPinIfReady();
+      } else if(pinInputs[text.length]){
+        pinInputs[text.length].focus();
+      }
+    });
+  });
+
+  if(faceIdToggle){
+    faceIdToggle.addEventListener('change', async function(e){
+      if(e.target.checked){
+        try{
+          var ok = await enrollFaceId();
+          if(!ok){
+            e.target.checked = false;
+          } else if(securityHint){
+            securityHint.textContent = 'Face ID enabled on this device.';
+          }
+        }catch(err){
+          e.target.checked = false;
+          alert('Face ID setup was cancelled or unavailable.');
+        }
+      } else {
+        localStorage.setItem(FACEID_ENABLED_KEY, 'false');
+        syncSecurityUi();
+        if(securityHint) securityHint.textContent = 'Face ID disabled.';
+      }
+    });
+  }
+
+  if(pinLockToggle){
+    pinLockToggle.addEventListener('change', function(e){
+      if(e.target.checked && !localStorage.getItem(PIN_HASH_KEY)){
+        e.target.checked = false;
+        if(newPinInput) newPinInput.focus();
+        if(securityHint) securityHint.textContent = 'Enter a 4-digit PIN and tap "Save / Change PIN" first.';
+        return;
+      }
+      localStorage.setItem(PIN_ENABLED_KEY, e.target.checked ? 'true' : 'false');
+      syncSecurityUi();
+      if(securityHint){
+        securityHint.textContent = e.target.checked ? 'PIN lock enabled.' : 'PIN lock disabled.';
+      }
+    });
+  }
+
+  if($('savePinBtn')){
+    $('savePinBtn').addEventListener('click', async function(){
+      var raw = (newPinInput ? newPinInput.value : '').replace(/\D/g, '');
+      if(raw.length !== 4){
+        alert('Please enter a 4-digit numeric PIN.');
+        if(newPinInput) newPinInput.focus();
+        return;
+      }
+      var hashed = await hashPin(raw);
+      localStorage.setItem(PIN_HASH_KEY, hashed);
+      localStorage.setItem(PIN_ENABLED_KEY, 'true');
+      if(newPinInput) newPinInput.value = '';
+      syncSecurityUi();
+      if(securityHint) securityHint.textContent = 'PIN saved and enabled.';
+      alert('4-digit PIN saved.');
+    });
+  }
+
+  if($('disablePinBtn')){
+    $('disablePinBtn').addEventListener('click', function(){
+      if(!confirm('Remove your saved PIN?')) return;
+      localStorage.removeItem(PIN_HASH_KEY);
+      localStorage.setItem(PIN_ENABLED_KEY, 'false');
+      syncSecurityUi();
+      if(securityHint) securityHint.textContent = 'PIN removed.';
+    });
+  }
+
+  if($('testLockBtn')){
+    $('testLockBtn').addEventListener('click', function(){
+      if(!hasAnyLockConfigured()){
+        alert('Set a 4-digit PIN or enable Face ID above first.');
+        return;
+      }
+      setLocked(true, true);
+    });
+  }
+
+  if(unlockFaceIdBtn){
+    unlockFaceIdBtn.addEventListener('click', async function(){
+      if(!isFaceIdConfigured()){
+        if(lockErrEl) lockErrEl.textContent = 'Face ID is not enabled. Enter your PIN or tap Forgot PIN?.';
+        return;
+      }
+      if(lockErrEl) lockErrEl.textContent = '';
+      try{
+        var ok = await verifyFaceId();
+        if(ok){
+          setLocked(false, false);
+        } else if(lockErrEl){
+          lockErrEl.textContent = 'Face ID did not match. Try again or enter PIN.';
+        }
+      }catch(err){
+        if(lockErrEl){
+          lockErrEl.textContent = 'Face ID cancelled or failed.';
+        }
+      }
+    });
+  }
+
+  if(forgotPinBtn){
+    forgotPinBtn.addEventListener('click', async function(){
+      if(isFaceIdConfigured()){
+        if(confirm('Reset PIN using Face ID verification?')){
+          try{
+            var verified = await verifyFaceId();
+            if(!verified){
+              if(lockErrEl) lockErrEl.textContent = 'Face ID verification failed.';
+              return;
+            }
+            var nextPin = prompt('Enter a new 4-digit PIN:');
+            if(nextPin === null) return;
+            var clean = nextPin.replace(/\D/g, '');
+            if(clean.length !== 4){
+              alert('PIN must be exactly 4 digits.');
+              return;
+            }
+            localStorage.setItem(PIN_HASH_KEY, await hashPin(clean));
+            localStorage.setItem(PIN_ENABLED_KEY, 'true');
+            syncSecurityUi();
+            setLocked(false, false);
+            alert('PIN updated successfully.');
+          }catch(err){
+            if(lockErrEl) lockErrEl.textContent = 'Could not verify Face ID for PIN reset.';
+          }
+        }
+        return;
+      }
+
+      if(confirm('No backend is used for PIN recovery. Reset and disable the saved PIN on this device?')){
+        localStorage.removeItem(PIN_HASH_KEY);
+        localStorage.setItem(PIN_ENABLED_KEY, 'false');
+        syncSecurityUi();
+        if(!hasAnyLockConfigured()){
+          setLocked(false, false);
+        } else {
+          clearPinBoxes(false);
+          if(lockErrEl) lockErrEl.textContent = 'PIN reset. Use Face ID to unlock or set a new PIN in Settings.';
+        }
+      }
+    });
+  }
+
+  if(lockNowBtn){
+    lockNowBtn.addEventListener('click', function(){ setLocked(true, true); });
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden && hasAnyLockConfigured()){
+      setLocked(true, false);
+    }
+  });
+
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   }
@@ -1976,6 +2479,7 @@ input[type=number]{-moz-appearance:textfield}
   curInput.value = state.cur;
   updateMainWordCounter();
   updatePdfRangeUI();
+  syncSecurityUi();
   render();
   updateOnlineStatus();
 })();
