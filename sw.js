@@ -1,4 +1,4 @@
-const CACHE = 'pocket-ledger-v14';
+const CACHE = 'pocket-ledger-v15';
 const CORE = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
