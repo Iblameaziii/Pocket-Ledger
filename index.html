@@ -187,7 +187,7 @@ button, input, select, textarea { touch-action: manipulation; }
 
 /* Rift transition overlay (pixel tear between tabs) */
 #riftCanvas{
-  position:fixed;inset:0;width:100%;height:100%;z-index:1100;
+  position:fixed;inset:0;width:100%;height:100%;z-index:1205;
   display:none;pointer-events:auto;
   image-rendering:pixelated;image-rendering:crisp-edges;
 }
@@ -1123,13 +1123,25 @@ input[type=number]{-moz-appearance:textfield}
     s.dataset.done = '1';
     var wait = Math.max(0, 2000 - (Date.now() - splashShownAt));
     setTimeout(function(){
-      s.classList.add('gone');
-      if(hasAnyLockConfigured() && typeof window.__openPocketLock === 'function'){
-        window.__openPocketLock(true);
+      if(prefersReducedMotion() || typeof Rift === 'undefined'){
+        s.classList.add('gone');
+        if(hasAnyLockConfigured() && typeof window.__openPocketLock === 'function'){
+          window.__openPocketLock(true);
+        }
+        setTimeout(function(){
+          s.classList.add('hide');
+        }, 360);
+        return;
       }
-      setTimeout(function(){
-        s.classList.add('hide');
-      }, 360);
+      Rift.play(
+        function(){ s.classList.add('gone'); },
+        function(){
+          s.classList.add('hide');
+          if(hasAnyLockConfigured() && typeof window.__openPocketLock === 'function'){
+            window.__openPocketLock(true);
+          }
+        }
+      );
     }, wait);
   }
   window.addEventListener('load', hideSplash);
@@ -1316,9 +1328,9 @@ input[type=number]{-moz-appearance:textfield}
   /* ---------- Rift transition: the screen collapses into a glowing pixel
      tear, flares white, then tears open onto the next tab ---------- */
   var Rift = (function(){
-    var DURATION = 1750;                     // total ms, tweak to taste
-    var DARK = '#0b0d0c';
-    var ORANGE = ['#ff8a1f', '#ff8a1f', '#ffb04a', '#d9600a'];
+    var DURATION = 1150;                     // total ms, tweak to taste
+    var DARK = '#121212';
+    var GLOW = ['#ffffff', '#ffffff', '#cccccc', '#999999'];
     var canvas = null, ctx = null, running = false, rafId = 0, safetyTimer = 0;
     var W = 0, H = 0, cols = 0, rows = 0, cell = 12;
     var rnd = null, rnd2 = null, rowNoise = null, cxArr = null, thinArr = null;
@@ -1357,13 +1369,12 @@ input[type=number]{-moz-appearance:textfield}
       var ampCells = Math.max(2, cols * 0.07);
       var maxHW = halfCols + ampCells + 7;
 
-      // g = how open the screen is: 1 = fully open, 0 = thin rift
       var g;
       if(t < 0.40)      g = 1 - easeInOut(t / 0.40);
       else if(t < 0.55) g = 0;
       else              g = easeOut((t - 0.55) / 0.45);
-      var nm = 0.6 + 1.5 * Math.sin(Math.PI * g);            // ragged edge amount
-      var dustP = 0.24 * (1 - clamp01((t - 0.62) / 0.38));   // green pixel dust
+      var nm = 0.6 + 1.5 * Math.sin(Math.PI * g);
+      var dustP = 0.24 * (1 - clamp01((t - 0.62) / 0.38));
       var edgeA = 1 - clamp01((g - 0.8) / 0.2);
 
       ctx.clearRect(0, 0, W, H);
@@ -1405,28 +1416,25 @@ input[type=number]{-moz-appearance:textfield}
         }
       }
 
-      // green pixel dust hugging the tear
       for(i = 0; i < dust.length; i += 3){
-        ctx.fillStyle = 'rgba(70,150,110,' + (0.12 + 0.3 * rnd[dust[i + 2]]).toFixed(2) + ')';
+        ctx.fillStyle = 'rgba(153,153,153,' + (0.12 + 0.3 * rnd[dust[i + 2]]).toFixed(2) + ')';
         ctx.fillRect(dust[i] + 1, dust[i + 1] + 1, cell - 2, cell - 2);
       }
 
-      // orange glowing edges
       if(edgeA > 0.02){
         ctx.globalAlpha = edgeA;
-        ctx.fillStyle = 'rgba(255,138,31,0.16)';
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
         for(i = 0; i < edges.length; i += 3){
           ctx.fillRect(edges[i] - cell * 0.7, edges[i + 1] - cell * 0.7, cell * 2.4, cell * 2.4);
         }
         for(i = 0; i < edges.length; i += 3){
           var ri = rnd2[edges[i + 2]];
-          ctx.fillStyle = ((ri + t * 7) % 1 < 0.16) ? '#ffd08a' : ORANGE[Math.floor(ri * ORANGE.length) % ORANGE.length];
+          ctx.fillStyle = ((ri + t * 7) % 1 < 0.16) ? '#ffffff' : GLOW[Math.floor(ri * GLOW.length) % GLOW.length];
           ctx.fillRect(edges[i] + 1, edges[i + 1] + 1, cell - 2, cell - 2);
         }
         ctx.globalAlpha = 1;
       }
 
-      // white-hot flare along the core (this is where the view swaps)
       var fl = Math.sin(Math.PI * clamp01((t - 0.36) / 0.30));
       if(fl > 0.02){
         fl = Math.pow(fl, 1.4);
@@ -1443,7 +1451,7 @@ input[type=number]{-moz-appearance:textfield}
             if(rnd[i] > ir + 0.25) continue;
             var a = clamp01(ir * (1.15 - Math.abs(dc) / (span + 1)));
             if(a < 0.05) continue;
-            ctx.fillStyle = 'rgba(255,246,228,' + a.toFixed(2) + ')';
+            ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
             ctx.fillRect(col * cell + 1, r * cell + 1, cell - 2, cell - 2);
           }
         }
@@ -1475,7 +1483,7 @@ input[type=number]{-moz-appearance:textfield}
       setup();
       running = true; swapped = false; onSwap = swapCb; onDone = doneCb;
       startT = performance.now();
-      safetyTimer = setTimeout(finish, DURATION + 600);   // safety net (e.g. backgrounded tab)
+      safetyTimer = setTimeout(finish, DURATION + 600);
       rafId = requestAnimationFrame(frame);
     }
 
@@ -1507,7 +1515,6 @@ input[type=number]{-moz-appearance:textfield}
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
-  // Original soft fade, kept as the fallback for reduced-motion users
   function switchViewFade(viewName){
     var currentActive = document.querySelector('.view.active');
     var target = $('view-' + viewName);
@@ -1551,7 +1558,6 @@ input[type=number]{-moz-appearance:textfield}
     var target = $('view-' + viewName);
     if(!target) return;
 
-    // A rift is already playing: just retarget it and close the drawer
     if(riftBusy){
       riftTarget = viewName;
       closeDrawer();
