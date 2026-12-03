@@ -185,6 +185,14 @@ button, input, select, textarea { touch-action: manipulation; }
   to{opacity:1;transform:translateY(0);}
 }
 
+/* Rift transition overlay (pixel tear between tabs) */
+#riftCanvas{
+  position:fixed;inset:0;width:100%;height:100%;z-index:1100;
+  display:none;pointer-events:auto;
+  image-rendering:pixelated;image-rendering:crisp-edges;
+}
+.view.active.rift-in{animation:none;}
+
 /* Balance Top Card */
 .top{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .big{font-size:38px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -1305,7 +1313,202 @@ input[type=number]{-moz-appearance:textfield}
   $('closeDrawer').addEventListener('click', closeDrawer);
   backdrop.addEventListener('click', closeDrawer);
 
-  function switchView(viewName){
+  /* ---------- Rift transition: the screen collapses into a glowing pixel
+     tear, flares white, then tears open onto the next tab ---------- */
+  var Rift = (function(){
+    var DURATION = 1150;                     // total ms, tweak to taste
+    var DARK = '#0b0d0c';
+    var ORANGE = ['#ff8a1f', '#ff8a1f', '#ffb04a', '#d9600a'];
+    var canvas = null, ctx = null, running = false, rafId = 0, safetyTimer = 0;
+    var W = 0, H = 0, cols = 0, rows = 0, cell = 12;
+    var rnd = null, rnd2 = null, rowNoise = null, cxArr = null, thinArr = null;
+    var phase1 = 0, phase2 = 0, startT = 0, swapped = false, onSwap = null, onDone = null;
+
+    function clamp01(x){ return x < 0 ? 0 : (x > 1 ? 1 : x); }
+    function easeInOut(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+    function easeOut(t){ return 1 - Math.pow(1 - t, 3); }
+
+    function ensureCanvas(){
+      if(canvas) return;
+      canvas = document.createElement('canvas');
+      canvas.id = 'riftCanvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+      ctx = canvas.getContext('2d');
+    }
+
+    function setup(){
+      canvas.style.display = 'block';
+      W = canvas.clientWidth || window.innerWidth;
+      H = canvas.clientHeight || window.innerHeight;
+      canvas.width = W; canvas.height = H;
+      cell = Math.max(10, Math.min(18, Math.round(W / 30)));
+      cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
+      var n = cols * rows, i;
+      rnd = new Float32Array(n); rnd2 = new Float32Array(n);
+      for(i = 0; i < n; i++){ rnd[i] = Math.random(); rnd2[i] = Math.random(); }
+      rowNoise = new Float32Array(rows); cxArr = new Int16Array(rows); thinArr = new Float32Array(rows);
+      for(i = 0; i < rows; i++) rowNoise[i] = Math.random();
+      phase1 = Math.random() * 6.283; phase2 = Math.random() * 6.283;
+    }
+
+    function draw(t){
+      var halfCols = cols / 2;
+      var ampCells = Math.max(2, cols * 0.07);
+      var maxHW = halfCols + ampCells + 7;
+
+      // g = how open the screen is: 1 = fully open, 0 = thin rift
+      var g;
+      if(t < 0.40)      g = 1 - easeInOut(t / 0.40);
+      else if(t < 0.55) g = 0;
+      else              g = easeOut((t - 0.55) / 0.45);
+      var nm = 0.6 + 1.5 * Math.sin(Math.PI * g);            // ragged edge amount
+      var dustP = 0.24 * (1 - clamp01((t - 0.62) / 0.38));   // green pixel dust
+      var edgeA = 1 - clamp01((g - 0.8) / 0.2);
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = DARK;
+      ctx.fillRect(0, 0, W, H);
+
+      var edges = [], dust = [];
+      var r, k, s, i, col, d, x, y, hw, thin, cx, inner, kStart, kEnd;
+
+      for(r = 0; r < rows; r++){
+        y = r * cell;
+        thin = 2.0 + 1.6 * (0.5 + 0.5 * Math.sin(r * 0.33 + phase2)) + rowNoise[r] * 0.6;
+        hw = thin + (maxHW - thin) * g;
+        cx = Math.round(halfCols + ampCells * (0.65 * Math.sin(r * 0.11 + phase1 + t * 2.2) +
+                                               0.35 * Math.sin(r * 0.27 + phase2 - t * 1.5)));
+        cxArr[r] = cx; thinArr[r] = thin;
+
+        inner = Math.floor(hw - nm - 2);
+        if(inner >= 0){
+          var x0 = Math.max(0, (cx - inner) * cell), x1 = Math.min(W, (cx + inner + 1) * cell);
+          if(x1 > x0) ctx.clearRect(x0, y, x1 - x0, cell);
+        }
+        kStart = inner < 0 ? 0 : inner + 1;
+        kEnd = Math.ceil(hw + nm + 4);
+        for(k = kStart; k <= kEnd; k++){
+          for(s = (k === 0 ? 1 : 0); s < 2; s++){
+            col = cx + (s ? k : -k);
+            if(col < 0 || col >= cols) continue;
+            i = r * cols + col;
+            d = k - (hw + (rnd[i] - 0.5) * 2 * nm);
+            x = col * cell;
+            if(d < 0){
+              ctx.clearRect(x, y, cell, cell);
+              if(d > -1.25) edges.push(x, y, i);
+            } else if(d < 4 && rnd2[i] < dustP){
+              dust.push(x, y, i);
+            }
+          }
+        }
+      }
+
+      // green pixel dust hugging the tear
+      for(i = 0; i < dust.length; i += 3){
+        ctx.fillStyle = 'rgba(70,150,110,' + (0.12 + 0.3 * rnd[dust[i + 2]]).toFixed(2) + ')';
+        ctx.fillRect(dust[i] + 1, dust[i + 1] + 1, cell - 2, cell - 2);
+      }
+
+      // orange glowing edges
+      if(edgeA > 0.02){
+        ctx.globalAlpha = edgeA;
+        ctx.fillStyle = 'rgba(255,138,31,0.16)';
+        for(i = 0; i < edges.length; i += 3){
+          ctx.fillRect(edges[i] - cell * 0.7, edges[i + 1] - cell * 0.7, cell * 2.4, cell * 2.4);
+        }
+        for(i = 0; i < edges.length; i += 3){
+          var ri = rnd2[edges[i + 2]];
+          ctx.fillStyle = ((ri + t * 7) % 1 < 0.16) ? '#ffd08a' : ORANGE[Math.floor(ri * ORANGE.length) % ORANGE.length];
+          ctx.fillRect(edges[i] + 1, edges[i + 1] + 1, cell - 2, cell - 2);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // white-hot flare along the core (this is where the view swaps)
+      var fl = Math.sin(Math.PI * clamp01((t - 0.36) / 0.30));
+      if(fl > 0.02){
+        fl = Math.pow(fl, 1.4);
+        var mid = rows * 0.5 + Math.sin(phase1) * rows * 0.1;
+        var sigma = rows * (0.10 + 0.22 * fl);
+        for(r = 0; r < rows; r++){
+          var ir = fl * Math.exp(-Math.pow((r - mid) / sigma, 2));
+          if(ir < 0.04) continue;
+          var span = Math.ceil(thinArr[r] * 0.7 + 2 * fl);
+          for(var dc = -span; dc <= span; dc++){
+            col = cxArr[r] + dc;
+            if(col < 0 || col >= cols) continue;
+            i = r * cols + col;
+            if(rnd[i] > ir + 0.25) continue;
+            var a = clamp01(ir * (1.15 - Math.abs(dc) / (span + 1)));
+            if(a < 0.05) continue;
+            ctx.fillStyle = 'rgba(255,246,228,' + a.toFixed(2) + ')';
+            ctx.fillRect(col * cell + 1, r * cell + 1, cell - 2, cell - 2);
+          }
+        }
+      }
+    }
+
+    function frame(now){
+      if(!running) return;
+      var t = clamp01((now - startT) / DURATION);
+      if(!swapped && t >= 0.48){ swapped = true; if(onSwap) onSwap(); }
+      draw(t);
+      if(t >= 1){ finish(); return; }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function finish(){
+      if(!running) return;
+      running = false;
+      cancelAnimationFrame(rafId);
+      clearTimeout(safetyTimer);
+      if(!swapped){ swapped = true; if(onSwap) onSwap(); }
+      canvas.style.display = 'none';
+      var cb = onDone; onSwap = null; onDone = null;
+      if(cb) cb();
+    }
+
+    function play(swapCb, doneCb){
+      ensureCanvas();
+      setup();
+      running = true; swapped = false; onSwap = swapCb; onDone = doneCb;
+      startT = performance.now();
+      safetyTimer = setTimeout(finish, DURATION + 600);   // safety net (e.g. backgrounded tab)
+      rafId = requestAnimationFrame(frame);
+    }
+
+    return { play: play };
+  })();
+
+  var riftBusy = false, riftTarget = null;
+
+  function setNavState(viewName){
+    document.querySelectorAll('.nav-item').forEach(function(btn){
+      btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+    pageTitle.textContent = viewTitles[viewName] || 'Pocket Ledger';
+  }
+
+  function applyViewInstant(viewName){
+    var target = $('view-' + viewName);
+    if(!target) return;
+    setNavState(viewName);
+    document.querySelectorAll('.view').forEach(function(v){
+      v.classList.remove('leaving', 'rift-in');
+      if(v !== target) v.classList.remove('active');
+    });
+    target.classList.add('rift-in', 'active');
+    render();
+  }
+
+  function prefersReducedMotion(){
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // Original soft fade, kept as the fallback for reduced-motion users
+  function switchViewFade(viewName){
     var currentActive = document.querySelector('.view.active');
     var target = $('view-' + viewName);
     if(!target) return;
@@ -1342,6 +1545,33 @@ input[type=number]{-moz-appearance:textfield}
       target.classList.add('active');
       render();
     }
+  }
+
+  function switchView(viewName){
+    var target = $('view-' + viewName);
+    if(!target) return;
+
+    // A rift is already playing: just retarget it and close the drawer
+    if(riftBusy){
+      riftTarget = viewName;
+      closeDrawer();
+      return;
+    }
+
+    var currentActive = document.querySelector('.view.active');
+    if(!currentActive || currentActive === target || prefersReducedMotion()){
+      switchViewFade(viewName);
+      return;
+    }
+
+    if(viewSwitchTimer){ clearTimeout(viewSwitchTimer); viewSwitchTimer = null; }
+    closeDrawer();
+    riftBusy = true;
+    riftTarget = viewName;
+    Rift.play(
+      function(){ applyViewInstant(riftTarget); },
+      function(){ riftBusy = false; }
+    );
   }
 
   document.querySelectorAll('.nav-item').forEach(function(btn){
