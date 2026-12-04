@@ -11,28 +11,23 @@
 <title>Pocket Ledger</title>
 <link rel="manifest" href="./manifest.json">
 <style>
-/* ---------- root variables ---------- */
 :root{
   --bg:#121212; --panel:#1e1e1e; --panel2:#2a2a2a; --line:#404040;
   --txt:#ffffff; --muted:#999999; --in:#ffffff; --out:#888888;
   --warn:#e0b458; --danger:#ff7b7b;
 }
-
-/* ---------- reset & basics ---------- */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;touch-action:manipulation}
+html,body{margin:0;padding:0;touch-action:manipulation;}
 body{
-  background:var(--bg);color:var(--txt);
+  background:var(--bg); color:var(--txt);
   font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:14px 14px calc(70px+env(safe-area-inset-bottom));
-  padding-top:calc(14px+env(safe-area-inset-top));
-  max-width:560px;margin:0 auto;
+  padding:14px 14px calc(70px + env(safe-area-inset-bottom));
+  padding-top:calc(14px + env(safe-area-inset-top));
+  max-width:560px; margin:0 auto;
   -webkit-text-size-adjust:100%;
 }
-
-/* ---------- text & buttons ---------- */
 .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
-button,input,select,textarea{touch-action:manipulation}
+button, input, select, textarea { touch-action: manipulation; }
 
 /* ---------- splash ---------- */
 #splash{
@@ -45,7 +40,7 @@ button,input,select,textarea{touch-action:manipulation}
 .splash-inner{text-align:center;display:flex;flex-direction:column;align-items:center;}
 .splash-logo{
   font-size:clamp(2.1rem,9.5vw,3.1rem);font-weight:800;letter-spacing:-1.2px;
-  line-height:1.1;color:var(--txt);text-align:center;will-change:transform,opacity;
+  line-height:1.1;color:var(--txt);text-align:center;
 }
 .splash-word{display:inline-block;}
 .splash-space{display:inline-block;width:0.32em;}
@@ -77,8 +72,6 @@ button,input,select,textarea{touch-action:manipulation}
 .dots i:nth-child(3){animation-delay:.28s}
 @keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-8px);opacity:1}}
 .splash-note{margin-top:16px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);}
-
-/* ---------- reduced‑motion ---------- */
 @media(prefers-reduced-motion:reduce){
   #splash{transition:none}
   .dots i{animation:none;opacity:.8}
@@ -89,78 +82,41 @@ button,input,select,textarea{touch-action:manipulation}
 .header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:4px 0;}
 .header-left{display:flex;align-items:center;gap:10px;min-width:0;}
 .header-right{display:flex;align-items:center;gap:6px;flex:none;}
-.menu-btn{
-  width:40px;height:40px;border-radius:11px;border:1px solid var(--line);
-  background:var(--panel);color:var(--txt);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0;flex:none;
-}
+.menu-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0;flex:none;}
 .menu-btn:active{background:var(--panel2)}
 .menu-btn span{display:block;width:18px;height:2px;background:var(--txt);border-radius:2px;}
 .page-title{font-size:18px;font-weight:700;letter-spacing:-0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .sync-badge{font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:5px 9px;border-radius:99px;white-space:nowrap;}
-
-/* ---------- buttons ---------- */
-.refresh-btn,.lock-btn{
-  height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line);
-  background:var(--panel);color:var(--txt);font:inherit;font-size:12px;font-weight:700;
-  cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s;
-}
-.refresh-btn:active,.lock-btn:active{background:var(--panel2);transform:scale(.96);}
+.refresh-btn, .lock-btn{height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s;}
+.refresh-btn:active, .lock-btn:active{background:var(--panel2);transform:scale(.96);}
 .refresh-btn.spinning .ref-icon{display:inline-block;animation:spinIcon .6s linear infinite;}
 @keyframes spinIcon{to{transform:rotate(360deg);}}
 
 /* ---------- drawer ---------- */
-.drawer-backdrop{
-  position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:998;opacity:0;pointer-events:none;
-  transition:opacity .25s ease;
-}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:998;opacity:0;pointer-events:none;transition:opacity .25s ease;}
 .drawer-backdrop.open{opacity:1;pointer-events:auto;}
-.drawer{
-  position:fixed;top:0;bottom:0;left:0;width:270px;max-width:80vw;
-  background:var(--panel);border-right:1px solid var(--line);z-index:999;
-  transform:translateX(-100%);transition:transform .25s cubic-bezier(.4,0,.2,1);
-  display:flex;flex-direction:column;justify-content:space-between;
-  padding:calc(20px+env(safe-area-inset-top)) 16px calc(20px+env(safe-area-inset-bottom));
-}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:80vw;background:var(--panel);border-right:1px solid var(--line);z-index:999;transform:translateX(-100%);transition:transform .25s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));}
 .drawer.open{transform:translateX(0);}
 .drawer-top{display:flex;flex-direction:column;gap:6px;}
 .drawer-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--line);}
 .drawer-header strong{font-size:17px;letter-spacing:-0.3px;}
 .close-drawer{background:transparent;border:0;color:var(--muted);font-size:24px;line-height:1;cursor:pointer;padding:4px 8px;}
-
-/* ---------- nav items ---------- */
-.nav-item{
-  width:100%;text-align:left;background:transparent;border:0;color:var(--muted);
-  padding:12px 14px;border-radius:11px;font:inherit;font-size:15px;font-weight:600;
-  cursor:pointer;display:flex;align-items:center;gap:10px;transition:.15s;
-}
+.nav-item{width:100%;text-align:left;background:transparent;border:0;color:var(--muted);padding:12px 14px;border-radius:11px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.15s;}
 .nav-item:hover{background:var(--panel2);color:var(--txt);}
 .nav-item.active{background:var(--txt);color:var(--bg);}
-
-/* ---------- drawer bottom ---------- */
-.drawer-bottom{
-  border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;
-}
+.drawer-bottom{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;}
 .drawer-bottom label{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px;}
-.drawer-bottom input#cur{
-  width:54px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
-  border-radius:8px;padding:7px 8px;font:inherit;font-size:14px;font-weight:700;
-  text-align:center;outline:none;
-}
+.drawer-bottom input#cur{width:54px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 8px;font:inherit;font-size:14px;font-weight:700;text-align:center;outline:none;}
 
-/* ---------- view classes ---------- */
-.view{
-  display:none;opacity:1;transform:translateY(0);transition:opacity .16s ease,transform .16s ease;
-}
+/* ---------- views ---------- */
+.view{display:none;opacity:1;transform:translateY(0);transition:opacity .16s ease, transform .16s ease;}
 .view.active{display:block;animation:viewFadeIn .2s cubic-bezier(.22,.8,.36,1) both;}
 .view.leaving{display:block;opacity:0;transform:translateY(-4px);pointer-events:none;}
-
-/* ---------- view fade in ---------- */
 @keyframes viewFadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 
 /* ---------- rift canvas ---------- */
-#riftCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1205;display:none;pointer-events:auto;
-  image-rendering:pixelated;image-rendering:crisp-edges;}
+#riftCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1205;display:none;pointer-events:auto;image-rendering:pixelated;image-rendering:crisp-edges;}
+.view.active.rift-in{animation:none;}
 
 /* ---------- balance card ---------- */
 .top{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
@@ -173,104 +129,73 @@ button,input,select,textarea{touch-action:manipulation}
 
 /* ---------- date & filters ---------- */
 .daybar{display:flex;gap:6px;align-items:center;margin-bottom:10px}
-.daybar .nav{width:36px;height:42px;flex:none;border:1px solid var(--line);background:var(--panel);color:var(--txt);
-  border-radius:11px;font-size:20px;line-height:1;cursor:pointer}
+.daybar .nav{width:36px;height:42px;flex:none;border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:11px;font-size:20px;line-height:1;cursor:pointer}
 .daybar .nav:active{background:var(--panel2)}
-.date-input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--txt);
-  border-radius:11px;padding:10px 6px;font:inherit;font-size:14px;font-weight:600;outline:none;
-  -webkit-appearance:none;appearance:none;text-align:center;}
-
-/* ---------- filters ---------- */
+.date-input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:10px 6px;font:inherit;font-size:14px;font-weight:600;outline:none;-webkit-appearance:none;appearance:none;text-align:center;}
 .filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
-.filters button{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--muted);
-  padding:8px 14px;border-radius:99px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.filters button{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:99px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .filters button.active{background:var(--txt);color:var(--bg);border-color:var(--txt)}
 .custom-range{display:none;gap:8px;margin-bottom:10px}
 .custom-range.show{display:flex}
-.custom-range input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--txt);
-  border-radius:10px;padding:8px;font:inherit;font-size:14px;outline:none;}
+.custom-range input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px;font:inherit;font-size:14px;outline:none;}
 
-/* ---------- panel ---------- */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
 
-/* ---------- row / pill ---------- */
 .row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.pill{width:74px;flex:none;text-align:center;font-size:10px;font-weight:700;letter-spacing:.05em;
-  text-transform:uppercase;padding:4px 2px;border-radius:6px}
+.pill{width:74px;flex:none;text-align:center;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 2px;border-radius:6px}
 .pill.in{background:var(--txt);color:var(--bg)}
 .pill.out{border:1px solid var(--txt);color:var(--txt)}
 .track{flex:1;height:11px;background:var(--panel2);border-radius:99px;overflow:hidden;min-width:0}
 .fill{height:100%;width:0;border-radius:99px;transition:width .35s cubic-bezier(.4,0,.2,1)}
 .fill.in{background:var(--txt)}
 .fill.out{background:var(--out)}
-.num{width:78px;flex:none;text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
-  overflow:hidden;text-overflow:ellipsis}
-.netrow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);
-  margin-top:12px;padding-top:11px;font-size:14px;color:var(--muted);font-weight:600}
+.num{width:78px;flex:none;text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.netrow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:12px;padding-top:11px;font-size:14px;color:var(--muted);font-weight:600}
 .netrow strong{font-size:17px;font-variant-numeric:tabular-nums;color:var(--txt)}
 
 /* ---------- entry form ---------- */
 .seg{display:flex;background:var(--panel2);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
-.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 4px;
-  border-radius:9px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 4px;border-radius:9px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
 .seg button.active{background:var(--panel);color:var(--txt);box-shadow:0 1px 4px rgba(0,0,0,.45)}
 #typeSeg button.active[data-type="in"]{background:var(--txt);color:var(--bg);box-shadow:none}
 #typeSeg button.active[data-type="out"]{background:var(--muted);color:var(--bg);box-shadow:none}
 #typeSeg button.active[data-type="transfer"]{background:var(--panel);border:1px solid var(--txt);color:var(--txt);box-shadow:none}
 
-/* ---------- selects ---------- */
-select.method-select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
-  border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;font-weight:600;
-  outline:none;-webkit-appearance:none;appearance:none;}
-
-/* ---------- amount row ---------- */
-.amountrow{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);
-  border-radius:12px;padding:0 14px;margin-bottom:10px}
+select.method-select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;font-weight:600;outline:none;margin-bottom:10px;-webkit-appearance:none;appearance:none;}
+.amountrow{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:10px}
 .amountrow .cur{color:var(--muted);font-size:20px;font-weight:700}
-.amountrow input{flex:1;min-width:0;border:0;background:transparent;color:var(--txt);font:inherit;
-  font-size:27px;font-weight:700;padding:11px 8px;outline:none;font-variant-numeric:tabular-nums;}
+.amountrow input{flex:1;min-width:0;border:0;background:transparent;color:var(--txt);font:inherit;font-size:27px;font-weight:700;padding:11px 8px;outline:none;font-variant-numeric:tabular-nums}
 .amountrow input::placeholder{color:#555}
-input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{margin:0}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
 
-/* ---------- textarea ---------- */
 .desc-box{margin-bottom:10px}
-#note{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--txt);
-  border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;line-height:1.4;
-  outline:none;resize:vertical;min-height:74px;display:block;}
+#note{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;line-height:1.4;outline:none;resize:vertical;min-height:74px;display:block;}
 #note:focus{border-color:var(--txt);}
-
-/* ---------- word counter ---------- */
-.word-counter{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);
-  margin-top:4px;padding:0 4px;}
+.word-counter{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-top:4px;padding:0 4px;}
 .word-counter.near-limit{color:var(--warn);}
 .word-counter.at-limit{color:var(--danger);font-weight:700;}
 
-/* ---------- primary button ---------- */
-.primary{width:100%;border:1px solid var(--txt);border-radius:12px;padding:14px;
-  font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:.15s}
+.primary{width:100%;border:1px solid var(--txt);border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:.15s}
 .primary[data-current="in"]{background:var(--txt);color:var(--bg)}
 .primary[data-current="out"]{background:transparent;color:var(--txt)}
 .primary[data-current="transfer"]{background:var(--panel2);color:var(--txt)}
+.hint{text-align:center;font-size:12px;color:var(--muted);margin-top:9px}
 
 /* ---------- transaction list ---------- */
-.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 10px;
-  flex-wrap:wrap;}
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 10px;flex-wrap:wrap;}
 .listhead h2{margin:0;font-size:15px;font-weight:700;letter-spacing:.02em}
-.link-btn{background:none;border:0;color:var(--txt);font:inherit;font-size:13px;text-decoration:underline;
-  cursor:pointer;padding:0;}
+.link-btn{background:none;border:0;color:var(--txt);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:0;}
 
-/* ---------- search box ---------- */
 .search-box{
-  width:100%;margin-bottom:10px;background:var(--panel2);border:1px solid var(--line);
-  color:var(--txt);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;outline:none;
+  width:100%;margin-bottom:10px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+  border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;outline:none;
 }
 .search-box:focus{border-color:var(--txt);}
 
-/* ---------- transaction row ---------- */
-.tx{display:flex;flex-direction:column;padding:11px 12px;background:var(--panel);
-  border:1px solid var(--line);border-radius:13px;margin-bottom:8px;}
+.tx{display:flex;flex-direction:column;padding:11px 12px;background:var(--panel);border:1px solid var(--line);border-radius:13px;margin-bottom:8px;}
 .tx-top{display:flex;align-items:center;gap:11px;width:100%;}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
 .dot.in{background:var(--txt)}
@@ -285,154 +210,70 @@ input[type=number]{-moz-appearance:textfield}
 .txamt.out{color:var(--muted)}
 .txamt.transfer{color:var(--txt);font-weight:600}
 
-/* ---------- details button ---------- */
-.details-btn{
-  background:var(--panel2);border:1px solid var(--line);color:var(--muted);
-  border-radius:99px;padding:3px 9px;font:inherit;font-size:11px;font-weight:600;
-  cursor:pointer;display:inline-flex;align-items:center;gap:4px;line-height:1.2;
-  transition:background .15s ease,color .15s ease,border-color .15s ease;
-}
+.details-btn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:3px 9px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;line-height:1.2;transition:background .15s ease,color .15s ease,border-color .15s ease;}
 .details-btn:hover{color:var(--txt);border-color:var(--muted);}
 .details-btn.open{background:var(--txt);color:var(--bg);border-color:var(--txt);}
 .details-btn .chev{font-size:9px;transition:transform .24s cubic-bezier(.22,.8,.36,1);display:inline-block;}
+.details-btn.open .chev{transform:rotate(180deg);}
 
-/* ---------- delete button ---------- */
-.del{width:28px;height:28px;flex:none;border:0;border-radius:50%;background:transparent;
-  color:#5c6675;font-size:19px;line-height:1;cursor:pointer;padding:0}
+.del{width:28px;height:28px;flex:none;border:0;border-radius:50%;background:transparent;color:#5c6675;font-size:19px;line-height:1;cursor:pointer;padding:0}
+.del:hover{color:var(--txt);}
 
-/* ---------- drawer ---------- */
-.drawer-backdrop{
-  position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:998;opacity:0;pointer-events:none;
-  transition:opacity .25s ease;
-}
-.drawer-backdrop.open{opacity:1;pointer-events:auto;}
-.drawer{
-  position:fixed;top:0;bottom:0;left:0;width:270px;max-width:80vw;background:var(--panel);
-  border-right:1px solid var(--line);z-index:999;transform:translateX(-100%);
-  transition:transform .25s cubic-bezier(.4,0,.2,1);
-  display:flex;flex-direction:column;justify-content:space-between;
-  padding:calc(20px+env(safe-area-inset-top)) 16px calc(20px+env(safe-area-inset-bottom));
-}
-.drawer.open{transform:translateX(0);}
-.drawer-top{display:flex;flex-direction:column;gap:6px;}
-.drawer-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--line);}
-.drawer-header strong{font-size:17px;letter-spacing:-0.3px;}
-.close-drawer{background:transparent;border:0;color:var(--muted);font-size:24px;line-height:1;cursor:pointer;padding:4px 8px;}
+.tx-drawer{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;padding-top:0;border-top:1px solid transparent;transition:grid-template-rows .26s cubic-bezier(.22,.8,.36,1),opacity .2s ease,margin-top .26s cubic-bezier(.22,.8,.36,1),padding-top .26s cubic-bezier(.22,.8,.36,1),border-color .2s ease;}
+.tx-drawer.open{grid-template-rows:1fr;opacity:1;margin-top:10px;padding-top:10px;border-top-color:var(--line);}
+.tx-drawer-inner{overflow:hidden;min-height:0;}
+.tx-desc-view{font-size:13.5px;color:var(--txt);line-height:1.5;white-space:pre-wrap;word-break:break-word;background:var(--panel2);border-radius:9px;padding:9px 11px;}
+.tx-desc-empty{color:var(--muted);font-style:italic;}
+.tx-drawer-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;}
+.tx-mini-btn{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:5px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+.tx-mini-btn.save{background:var(--txt);color:var(--bg);border-color:var(--txt);}
+.tx-edit-area{width:100%;background:var(--panel2);border:1px solid var(--txt);color:var(--txt);border-radius:9px;padding:9px 11px;font:inherit;font-size:13.5px;line-height:1.45;outline:none;resize:vertical;min-height:82px;display:block;}
+.tx-edit-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;}
+.tx-edit-count{font-size:11px;color:var(--muted);}
+.empty{text-align:center;color:var(--muted);font-size:14px;padding:26px 10px}
 
-/* ---------- views ---------- */
-.view{display:none;opacity:1;transform:translateY(0);transition:opacity .16s ease,transform .16s ease;}
-.view.active{display:block;animation:viewFadeIn .2s cubic-bezier(.22,.8,.36,1) both;}
-.view.leaving{display:block;opacity:0;transform:translateY(-4px);pointer-events:none;}
+/* ---------- panels ---------- */
+.field-label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600;}
+.text-input{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;margin-bottom:12px;font:inherit;font-size:14px;outline:none}
+.btn-stack{display:flex;flex-direction:column;gap:10px;}
+.btn-solid{width:100%;background:var(--txt);color:var(--bg);border:1px solid var(--txt);border-radius:11px;padding:13px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn-outline{width:100%;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:13px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px;}
+.toggle-row span{font-size:14px;font-weight:600;}
+.toggle-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--txt);cursor:pointer;}
+.info-box{background:var(--panel2);border-radius:10px;padding:12px;font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px;}
 
-/* ---------- rift canvas ---------- */
-#riftCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1205;display:none;pointer-events:auto;
-  image-rendering:pixelated;image-rendering:crisp-edges;}
+/* ---------- lock screen ---------- */
+.lock-backdrop{position:fixed;inset:0;z-index:1250;background:var(--bg);display:none;align-items:center;justify-content:center;padding:24px 20px;opacity:0;transform:scale(0.985);transition:opacity .28s ease,transform .28s cubic-bezier(.22,.8,.36,1);}
+.lock-backdrop.open{display:flex;opacity:1;transform:scale(1);}
+.lock-card{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.lock-brand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:26px;}
+.lock-mark{width:56px;height:56px;border-radius:16px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+.lock-brand-name{font-size:20px;font-weight:800;letter-spacing:-0.4px;color:var(--txt);}
+.lock-heading{font-size:18px;font-weight:700;color:var(--txt);margin:0 0 16px;letter-spacing:-0.2px;}
+.pin-boxes{display:grid;grid-template-columns:repeat(4,54px);gap:12px;justify-content:center;margin-bottom:14px;}
+.pin-box{width:54px;height:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--txt);font:800 24px/1 system-ui,-apple-system,sans-serif;text-align:center;outline:none;caret-color:var(--txt);transition:border-color .15s ease,background .15s ease;}
+.pin-box:focus{border-color:var(--txt);background:var(--panel2);}
+.pin-box.filled{border-color:var(--txt);}
+.pin-boxes.shake{animation:pinShake .32s ease;}
+@keyframes pinShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-7px);}75%{transform:translateX(7px);}}
+.lock-err{font-size:12.5px;color:var(--danger);min-height:18px;margin-bottom:18px;line-height:1.35;}
+.faceid-trigger{background:transparent;border:0;color:var(--txt);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;margin-bottom:26px;transition:background .15s ease;}
+.faceid-trigger:hover{background:var(--panel);}
+.faceid-trigger span{font-size:12px;color:var(--muted);font-weight:600;}
+.forgot-pin-btn{background:transparent;border:0;color:#7aa2ff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px 10px;}
+.forgot-pin-btn:hover{text-decoration:underline;}
 
-/* ---------- balance card ---------- */
-.top{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
-.big{font-size:38px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
-.card{background:var(--panel2);border-radius:10px;padding:10px 4px;text-align:center;overflow:hidden}
-.card .lbl{font-size:10px}
-.card .val{font-size:13px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
-.neg{color:var(--muted)!important;text-decoration:line-through;}
+/* ---------- pdf range ---------- */
+.pdf-range-box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;}
+.pdf-range-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.pdf-range-pills button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:6px 11px;border-radius:99px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;}
+.pdf-range-pills button.active{background:var(--txt);color:var(--bg);border-color:var(--txt);}
+.pdf-range-controls{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+.pdf-range-row{display:flex;gap:8px;align-items:center;}
+.pdf-range-row input,.pdf-range-row select{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:8px 10px;font:inherit;font-size:13px;outline:none;}
 
-/* ---------- date & filters ---------- */
-.daybar{display:flex;gap:6px;align-items:center;margin-bottom:10px}
-.daybar .nav{width:36px;height:42px;flex:none;border:1px solid var(--line);background:var(--panel);
-  color:var(--txt);border-radius:11px;font-size:20px;line-height:1;cursor:pointer}
-.daybar .nav:active{background:var(--panel2)}
-.date-input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--txt);
-  border-radius:11px;padding:10px 6px;font:inherit;font-size:14px;font-weight:600;outline:none;
-  -webkit-appearance:none;appearance:none;text-align:center;}
-
-/* ---------- filters ---------- */
-.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
-.filters::-webkit-scrollbar{display:none}
-.filters button{flex:none;background:var(--panel);border:1px solid var(--line);color:var(--muted);
-  padding:8px 14px;border-radius:99px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.filters button.active{background:var(--txt);color:var(--bg);border-color:var(--txt)}
-.custom-range{display:none;gap:8px;margin-bottom:10px}
-.custom-range.show{display:flex}
-.custom-range input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--txt);
-  border-radius:10px;padding:8px;font:inherit;font-size:14px;outline:none;}
-
-/* ---------- panel ---------- */
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
-
-/* ---------- row / pill ---------- */
-.row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.pill{width:74px;flex:none;text-align:center;font-size:10px;font-weight:700;letter-spacing:.05em;
-  text-transform:uppercase;padding:4px 2px;border-radius:6px}
-.pill.in{background:var(--txt);color:var(--bg)}
-.pill.out{border:1px solid var(--txt);color:var(--txt)}
-.track{flex:1;height:11px;background:var(--panel2);border-radius:99px;overflow:hidden;min-width:0}
-.fill{height:100%;width:0;border-radius:99px;transition:width .35s cubic-bezier(.4,0,.2,1)}
-.fill.in{background:var(--txt)}
-.fill.out{background:var(--out)}
-.num{width:78px;flex:none;text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
-  overflow:hidden;text-overflow:ellipsis}
-.netrow{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);
-  margin-top:12px;padding-top:11px;font-size:14px;color:var(--muted);font-weight:600}
-.netrow strong{font-size:17px;font-variant-numeric:tabular-nums;color:var(--txt)}
-
-/* ---------- entry form ---------- */
-.seg{display:flex;background:var(--panel2);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
-.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 4px;
-  border-radius:9px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
-.seg button.active{background:var(--panel);color:var(--txt);box-shadow:0 1px 4px rgba(0,0,0,.45)}
-#typeSeg button.active[data-type="in"]{background:var(--txt);color:var(--bg);box-shadow:none}
-#typeSeg button.active[data-type="out"]{background:var(--muted);color:var(--bg);box-shadow:none}
-#typeSeg button.active[data-type="transfer"]{background:var(--panel);border:1px solid var(--txt);color:var(--txt);box-shadow:none}
-
-/* ---------- selects ---------- */
-select.method-select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
-  border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;font-weight:600;
-  outline:none;-webkit-appearance:none;appearance:none;}
-
-/* ---------- amount row ---------- */
-.amountrow{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);
-  border-radius:12px;padding:0 14px;margin-bottom:10px}
-.amountrow .cur{color:var(--muted);font-size:20px;font-weight:700}
-.amountrow input{flex:1;min-width:0;border:0;background:transparent;color:var(--txt);
-  font:inherit;font-size:27px;font-weight:700;padding:11px 8px;outline:none;font-variant-numeric:tabular-nums;}
-
-/* ---------- textarea ---------- */
-.desc-box{margin-bottom:10px}
-#note{width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--txt);
-  border-radius:12px;padding:11px 14px;font:inherit;font-size:15px;line-height:1.4;
-  outline:none;resize:vertical;min-height:74px;display:block;}
-#note:focus{border-color:var(--txt);}
-
-/* ---------- word counter ---------- */
-.word-counter{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);
-  margin-top:4px;padding:0 4px;}
-.word-counter.near-limit{color:var(--warn);}
-.word-counter.at-limit{color:var(--danger);font-weight:700;}
-
-/* ---------- primary button ---------- */
-.primary{width:100%;border:1px solid var(--txt);border-radius:12px;padding:14px;
-  font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:.15s}
-.primary[data-current="in"]{background:var(--txt);color:var(--bg)}
-.primary[data-current="out"]{background:transparent;color:var(--txt)}
-.primary[data-current="transfer"]{background:var(--panel2);color:var(--txt)}
-
-/* ---------- toast ---------- */
-.toast{
-  position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));
-  transform:translateX(-50%) translateY(20px);
-  background:var(--panel);border:1px solid var(--line);color:var(--txt);
-  padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;
-  z-index:1400;opacity:0;pointer-events:none;
-  transition:opacity .2s ease,transform .2s ease;
-  display:flex;align-items:center;gap:12px;
-  box-shadow:0 8px 24px rgba(0,0,0,0.5);
-}
-.toast.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);}
-.toast button{background:var(--txt);color:var(--bg);border:0;border-radius:8px;padding:6px 12px;
-  font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
-
-/* ---------- pdf modal (iPhone‑safe) ---------- */
+/* ---------- pdf modal (iPhone-safe) ---------- */
 .pdf-modal-backdrop{
   position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:1300;
   display:none;align-items:flex-start;justify-content:center;
@@ -456,20 +297,22 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
 }
 .pdf-modal-title{font-size:15px;font-weight:700;color:var(--txt);}
 .pdf-modal-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.pdf-modal-btn{border-radius:9px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;
-  cursor:pointer;min-height:36px;}
+.pdf-modal-btn{border-radius:9px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;}
 .pdf-modal-btn.print{background:var(--txt);color:var(--bg);border:1px solid var(--txt);}
 .pdf-modal-btn.close{background:var(--panel2);color:var(--txt);border:1px solid var(--line);}
+.pdf-preview-scroll{
+  flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:14px;background:#3a3a3a;
+  touch-action:pan-x pan-y;
+  overscroll-behavior:contain;
+}
 
 /* ---------- pdf document ---------- */
-.pdf-sheet{position:relative;background:#ffffff;color:#111111;width:100%;min-height:640px;
-  padding:20px 18px 24px;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.45);}
-.pdf-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-32deg);
-  font-size:66px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:rgba(17,17,17,0.065);
-  white-space:nowrap;pointer-events:none;z-index:2;user-select:none;}
+.pdf-sheet{position:relative;background:#ffffff;color:#111111;width:100%;min-height:640px;padding:20px 18px 24px;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.45);}
+.pdf-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-32deg);font-size:66px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:rgba(17,17,17,0.065);white-space:nowrap;pointer-events:none;z-index:2;user-select:none;}
 .pdf-doc{position:relative;z-index:1;}
-.pdf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;
-  border-bottom:2px solid #111111;padding-bottom:10px;margin-bottom:14px;}
+.pdf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2px solid #111111;padding-bottom:10px;margin-bottom:14px;}
 .pdf-brand{font-size:21px;font-weight:800;letter-spacing:-0.5px;color:#111111;}
 .pdf-sub{font-size:11px;color:#555555;margin-top:2px;}
 .pdf-meta-right{text-align:right;font-size:11px;color:#333333;line-height:1.45;}
@@ -477,22 +320,21 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
 .pdf-sum-card{border:1px solid #cccccc;background:rgba(248,248,248,0.85);border-radius:6px;padding:7px 8px;}
 .pdf-sum-lbl{font-size:9px;text-transform:uppercase;letter-spacing:0.05em;color:#555555;font-weight:700;}
 .pdf-sum-val{font-size:13px;font-weight:800;color:#111111;margin-top:3px;font-variant-numeric:tabular-nums;}
-.pdf-acct-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;
-  border:1px solid #dddddd;background:rgba(250,250,250,0.85);border-radius:6px;padding:7px 10px;
-  margin-bottom:12px;font-size:11px;color:#222222;}
+.pdf-acct-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;border:1px solid #dddddd;background:rgba(250,250,250,0.85);border-radius:6px;padding:7px 10px;margin-bottom:12px;font-size:11px;color:#222222;}
 .pdf-table{width:100%;border-collapse:collapse;font-size:11px;}
 .pdf-table thead{display:table-header-group;}
-.pdf-table th{background:#181818;color:#ffffff;text-align:left;padding:7px 7px;
-  font-size:9.5px;text-transform:uppercase;letter-spacing:0.05em;border:1px solid #181818;}
+.pdf-table th{background:#181818;color:#ffffff;text-align:left;padding:7px 7px;font-size:9.5px;text-transform:uppercase;letter-spacing:0.05em;border:1px solid #181818;}
 .pdf-table th.num-col,.pdf-table td.num-col{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .pdf-table tr{break-inside:avoid;page-break-inside:avoid;}
 .pdf-table td{padding:7px 7px;border-bottom:1px solid #dcdcdc;vertical-align:top;color:#111111;background:transparent;}
 .pdf-table tbody tr:nth-child(even) td{background:rgba(0,0,0,0.022);}
-
-/* ---------- pdf modal actions ---------- */
-.pdf-modal-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.pdf-modal-btn{border-radius:9px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
-  min-height:36px;}
+.pdf-type-pill{display:inline-block;padding:2px 6px;border-radius:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap;}
+.pdf-type-in{background:#111111;color:#ffffff;}
+.pdf-type-out{border:1px solid #222222;color:#111111;}
+.pdf-type-transfer{background:#e6e6e6;color:#222222;}
+.pdf-desc-cell{white-space:pre-wrap;word-break:break-word;line-height:1.38;max-width:240px;}
+.pdf-period-total-row td{background:#f2f2f2 !important;border-top:2px solid #111111 !important;border-bottom:2px solid #111111 !important;font-weight:800 !important;font-size:12px !important;padding-top:9px !important;padding-bottom:9px !important;}
+.pdf-foot{margin-top:14px;padding-top:8px;border-top:1px solid #cccccc;display:flex;justify-content:space-between;font-size:10px;color:#666666;}
 
 /* ---------- toast ---------- */
 .toast{
@@ -506,31 +348,24 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
   box-shadow:0 8px 24px rgba(0,0,0,0.5);
 }
 .toast.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);}
-.toast button{background:var(--txt);color:var(--bg);border:0;border-radius:8px;padding:6px 12px;
-  font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.toast button{background:var(--txt);color:var(--bg);border:0;border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
 
 /* ---------- print ---------- */
 @media print {
   @page { size: A4 portrait; margin: 12mm 10mm 14mm 10mm; }
-  html,body{background:#ffffff !important;color:#111111 !important;max-width:none !important;width:100% !important;
-    height:auto !important;overflow:visible !important;padding:0 !important;margin:0 !important;
-    -webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+  html,body{background:#ffffff !important;color:#111111 !important;max-width:none !important;width:100% !important;height:auto !important;overflow:visible !important;padding:0 !important;margin:0 !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
   #splash,.drawer-backdrop,.drawer,.lock-backdrop,.header,main,section,.toast{display:none !important;}
-  .pdf-modal-backdrop,.pdf-modal-backdrop.open{display:block !important;position:static !important;
-    background:transparent !important;padding:0 !important;opacity:1 !important;}
-  .pdf-modal{max-width:none !important;max-height:none !important;border:0 !important;border-radius:0 !important;
-    background:#ffffff !important;overflow:visible !important;height:auto !important;}
+  .pdf-modal-backdrop,.pdf-modal-backdrop.open{display:block !important;position:static !important;background:transparent !important;padding:0 !important;opacity:1 !important;}
+  .pdf-modal{max-width:none !important;max-height:none !important;border:0 !important;border-radius:0 !important;background:#ffffff !important;overflow:visible !important;height:auto !important;}
   .pdf-modal-bar{display:none !important;}
-  .pdf-preview-scroll{padding:0 !important;background:#ffffff !important;overflow:visible !important;
-    height:auto !important;}
-
-/* ---------- visual haptic fallback ---------- */
-@keyframes flashRed{0%{background:rgba(255,0,0,0.5);}50%{background:rgba(255,0,0,0.2);}100%{background:rgba(255,0,0,0);}}
+  .pdf-preview-scroll{padding:0 !important;background:#ffffff !important;overflow:visible !important;height:auto !important;}
+  .pdf-sheet{box-shadow:none !important;border-radius:0 !important;padding:0 !important;min-height:auto !important;overflow:visible !important;}
+  .pdf-watermark{position:fixed !important;top:50% !important;left:50% !important;transform:translate(-50%,-50%) rotate(-32deg) !important;font-size:74px !important;color:rgba(17,17,17,0.065) !important;z-index:9999 !important;}
+}
 </style>
 </head>
 <body>
 
-<!-- ==================== SPLASH ==================== -->
 <div id="splash" role="status" aria-live="polite">
   <div class="splash-inner">
     <div class="splash-logo" role="img" aria-label="Pocket Ledger">
@@ -547,7 +382,6 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
   </div>
 </div>
 
-<!-- ==================== DRAWER ==================== -->
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer">
   <div class="drawer-top">
@@ -567,7 +401,6 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
   </div>
 </aside>
 
-<!-- ==================== HEADER ==================== -->
 <header class="header">
   <div class="header-left">
     <button class="menu-btn" id="openDrawer" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -582,7 +415,6 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
   </div>
 </header>
 
-<!-- ==================== MAIN ==================== -->
 <main id="view-dashboard" class="view active">
   <div class="top">
     <div class="lbl">Total in pocket</div>
@@ -594,20 +426,17 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
       <div class="card"><div class="lbl">Coins</div><div class="val" id="b-coins">$0.00</div></div>
     </div>
   </div>
-
   <div class="daybar">
     <button class="nav" id="prev" aria-label="Previous day">‹</button>
     <input type="date" id="day" class="date-input">
     <button class="nav" id="next" aria-label="Next day">›</button>
   </div>
-
   <div class="panel">
     <div class="seg" id="typeSeg">
       <button data-type="in" class="active">Inflow (+)</button>
       <button data-type="out">Outflow (-)</button>
       <button data-type="transfer">Transfer</button>
     </div>
-
     <div id="standardMethod">
       <select id="methodSelect" class="method-select">
         <option value="account">Account</option>
@@ -616,7 +445,6 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
         <option value="coins">Coins</option>
       </select>
     </div>
-
     <div id="transferMethod" style="display:none;">
       <div style="display:flex;gap:8px;margin-bottom:10px;">
         <select id="fromSelect" class="method-select" style="margin:0;">
@@ -633,12 +461,10 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
         </select>
       </div>
     </div>
-
     <div class="amountrow">
       <span class="cur" id="curSym">$</span>
       <input id="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00">
     </div>
-
     <div class="desc-box">
       <textarea id="note" rows="3" placeholder="Add description (optional, up to 1,000 words)…"></textarea>
       <div class="word-counter" id="wordCounter">
@@ -646,11 +472,9 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
         <span id="wordCountText">0 / 1,000 words</span>
       </div>
     </div>
-
     <button id="addBtn" class="primary" data-current="in">ADD INFLOW (+)</button>
     <div class="hint" id="addHint">Adds inflow to selected account</div>
   </div>
-
   <div class="listhead">
     <h2>Recent Activity</h2>
     <button class="link-btn" id="viewAllLink">View All →</button>
@@ -658,14 +482,12 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
   <div id="recentList"></div>
 </main>
 
-<!-- ==================== TRANSACTIONS ==================== -->
 <section id="view-transactions" class="view">
   <div class="daybar">
     <button class="nav" id="txPrev" aria-label="Previous day">‹</button>
     <input type="date" id="txDay" class="date-input">
     <button class="nav" id="txNext" aria-label="Next day">›</button>
   </div>
-
   <div class="filters" id="filterSeg">
     <button data-scope="day" class="active">Day</button>
     <button data-scope="week">Week</button>
@@ -674,14 +496,11 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
     <button data-scope="custom">Custom</button>
     <button data-scope="all">All Time</button>
   </div>
-
   <div class="custom-range" id="customRange">
     <input type="date" id="startDate">
     <input type="date" id="endDate">
   </div>
-
   <input type="search" id="txSearch" class="search-box" placeholder="Search notes, amounts, accounts…">
-
   <div class="panel">
     <div class="row">
       <span class="pill in">Inflow</span>
@@ -695,7 +514,6 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
     </div>
     <div class="netrow"><span>Net for period</span><strong id="net">$0.00</strong></div>
   </div>
-
   <div class="listhead">
     <h2 id="txListHeading">Transactions</h2>
     <span class="lbl" id="txCount">0 items</span>
@@ -703,37 +521,29 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
   <div id="list"></div>
 </section>
 
-<!-- ==================== CLOUD SYNC ==================== -->
 <section id="view-sync" class="view">
   <div class="panel">
     <div class="lbl" style="margin-bottom:12px;">GitHub Gist Configuration</div>
     <div class="toggle-row">
-      <span>Auto-Sync on Changes &amp; Startup</span>
+      <span>Auto-Sync on Changes & Startup</span>
       <input type="checkbox" id="autoSyncToggle">
     </div>
-
     <label class="field-label" for="ghToken">GitHub Personal Access Token (gist scope)</label>
     <input type="password" id="ghToken" class="text-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
-
     <label class="field-label" for="ghGistId">Gist ID</label>
     <input type="text" id="ghGistId" class="text-input" placeholder="e.g. a1b2c3d4e5f6g7h8i9j0">
-
     <div class="btn-stack">
       <button id="btnSaveCreds" class="btn-outline">Save Credentials</button>
       <button id="btnPush" class="btn-solid">Upload to Cloud Now</button>
       <button id="btnPull" class="btn-outline">Load from Cloud Now</button>
     </div>
-
     <div class="hint" id="syncHint">Credentials stay saved on this device.</div>
-
     <div class="info-box">
-      Once saved, your Token and Gist ID are stored permanently in this browser. With <strong>Auto-Sync</strong> turned on,
-      offline adds, edits, and deletes are queued automatically and pushed as soon as you reconnect.
+      Once saved, your Token and Gist ID are stored permanently in this browser. With <strong>Auto-Sync</strong> turned on, offline adds, edits, and deletes are queued automatically and pushed as soon as you reconnect.
     </div>
   </div>
 </section>
 
-<!-- ==================== IMPORT / EXPORT ==================== -->
 <section id="view-io" class="view">
   <div class="panel">
     <div class="lbl" style="margin-bottom:12px;">Export Statement (PDF)</div>
@@ -759,18 +569,14 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
         </div>
       </div>
     </div>
-
     <div class="btn-stack">
       <button id="exportBtnPdf" class="btn-solid">Generate PDF Statement</button>
       <button id="exportBtn" class="btn-outline">Export Full Backup (JSON)</button>
     </div>
-
     <div class="info-box">
-      Opens a formatted statement with a <strong>Pocket Ledger</strong> watermark, timestamps with time zone,
-      edited descriptions, and a period net total. On iPhone, tap <strong>Share (↑)</strong> → <strong>Save to Files</strong>.
+      Opens a formatted statement with a <strong>Pocket Ledger</strong> watermark, timestamps with time zone, edited descriptions, and a period net total. On iPhone, tap <strong>Print / PDF</strong> then use the Share sheet → <strong>Save to Files</strong>. If the button doesn't respond, use Safari's Share (↑) → Print.
     </div>
   </div>
-
   <div class="panel">
     <div class="lbl" style="margin-bottom:12px;">Import Data</div>
     <button id="importBtn" class="btn-outline">Import Backup File (.json)</button>
@@ -781,7 +587,6 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
   </div>
 </section>
 
-<!-- ==================== SETTINGS ==================== -->
 <section id="view-settings" class="view">
   <div class="panel">
     <div class="lbl" style="margin-bottom:12px;">App Lock &amp; Security</div>
@@ -793,26 +598,18 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
       <span>PIN Lock Enabled</span>
       <input type="checkbox" id="pinLockToggle">
     </div>
-
     <label class="field-label" for="newPinInput">Set / Change 4-Digit PIN</label>
-    <input type="password" id="newPinInput" class="text-input" inputmode="numeric" pattern="[0-9]*" maxlength="4"
-           placeholder="Enter 4 digits (e.g. 1234)">
-
+    <input type="password" id="newPinInput" class="text-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Enter 4 digits (e.g. 1234)">
     <div class="btn-stack">
       <button type="button" id="savePinBtn" class="btn-solid">Save / Change PIN</button>
       <button type="button" id="disablePinBtn" class="btn-outline">Remove PIN</button>
       <button type="button" id="testLockBtn" class="btn-outline">Lock App Now</button>
     </div>
-
-    <div class="hint" id="securityHint">
-      PINs are salted &amp; SHA‑256 hashed locally—no backend required.
-    </div>
-
+    <div class="hint" id="securityHint">PINs are salted &amp; SHA-256 hashed locally—no backend required.</div>
     <div class="info-box">
       Stored locally on this device only. If you forget your PIN, verify with <strong>Face ID</strong> to reset.
     </div>
   </div>
-
   <div class="panel">
     <div class="lbl" style="margin-bottom:12px;">Preferences</div>
     <div class="toggle-row">
@@ -823,12 +620,10 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
       <span>Tab transition animation</span>
       <input type="checkbox" id="riftToggle">
     </div>
-
     <div class="info-box">Disabling the tab animation makes switching tabs instant.</div>
   </div>
 </section>
 
-<!-- ==================== LOCK SCREEN ==================== -->
 <div class="lock-backdrop" id="lockBackdrop" role="dialog" aria-modal="true" aria-labelledby="lockHeading">
   <div class="lock-card">
     <div class="lock-brand">
@@ -865,14 +660,12 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
   </div>
 </div>
 
-<!-- ==================== PDF MODAL (iPhone‑safe) ==================== -->
 <div class="pdf-modal-backdrop" id="pdfModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
   <div class="pdf-modal">
     <div class="pdf-modal-bar">
       <div class="pdf-modal-title" id="pdfModalTitle">Statement Preview</div>
       <div class="pdf-modal-actions">
         <button type="button" class="pdf-modal-btn print" id="pdfTriggerPrint">Print / PDF</button>
-        <button type="button" class="pdf-modal-btn save-files" id="pdfSaveFiles">Save to Files</button>
         <button type="button" class="pdf-modal-btn close" id="pdfCloseModal">Close</button>
       </div>
     </div>
@@ -882,1154 +675,614 @@ select.method-select{width:100%;background:var(--panel2);border:1px solid var(--
   </div>
 </div>
 
-<!-- ==================== TOAST ==================== -->
 <div class="toast" id="toast">
   <span id="toastMsg">Deleted</span>
   <button id="toastUndo">Undo</button>
 </div>
 
 <script>
-/* ==============================================================
-   1️⃣  GLOBAL VARIABLES & UTILITIES
-   ============================================================== */
-const PASSKEY_ID_KEY = 'ledger_passkey_id_v1';
-const FACEID_ENABLED_KEY = 'ledger_faceid_enabled';
-const PIN_HASH_KEY = 'ledger_pin_hash_v1';
-const PIN_ENABLED_KEY = 'ledger_pin_enabled';
-const SKIP_SPLASH_KEY = 'ledger_skip_splash';
-const RIFT_ENABLED_KEY = 'ledger_rift_enabled';
+(function(){
+  'use strict';
 
-function isFaceIdConfigured() {
-  return localStorage.getItem(FACEID_ENABLED_KEY) === 'true' && !!localStorage.getItem(PASSKEY_ID_KEY);
-}
-function isPinConfigured() {
-  return localStorage.getItem(PIN_ENABLED_KEY) === 'true' && !!localStorage.getItem(PIN_HASH_KEY);
-}
-function hasAnyLockConfigured() {
-  return isFaceIdConfigured() || isPinConfigured();
-}
-function riftEnabled() {
-  return localStorage.getItem(RIFT_ENABLED_KEY) !== 'false';
-}
+  var PASSKEY_ID_KEY = 'ledger_passkey_id_v1';
+  var FACEID_ENABLED_KEY = 'ledger_faceid_enabled';
+  var PIN_HASH_KEY = 'ledger_pin_hash_v1';
+  var PIN_ENABLED_KEY = 'ledger_pin_enabled';
+  var SKIP_SPLASH_KEY = 'ledger_skip_splash';
+  var RIFT_ENABLED_KEY = 'ledger_rift_enabled';
 
-/* ---------- haptic helper (vibrate + fallback visual) ---------- */
-function haptic(ms = 15) {
-  if (navigator.vibrate) {
-    try { navigator.vibrate(ms); } catch (e) { /* ignore */ }
-  } else {
-    // fallback: short red flash
-    const flash = document.createElement('div');
-    flash.id = 'haptic-flash';
-    flash.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,0,0,0.5);z-index:9999;animation:flash 0.2s';
-    document.body.appendChild(flash);
-    setTimeout(() => flash.remove(), 300);
-  }
-}
+  function isFaceIdConfigured(){ return localStorage.getItem(FACEID_ENABLED_KEY) === 'true' && !!localStorage.getItem(PASSKEY_ID_KEY); }
+  function isPinConfigured(){ return localStorage.getItem(PIN_ENABLED_KEY) === 'true' && !!localStorage.getItem(PIN_HASH_KEY); }
+  function hasAnyLockConfigured(){ return isFaceIdConfigured() || isPinConfigured(); }
+  function riftEnabled(){ return localStorage.getItem(RIFT_ENABLED_KEY) !== 'false'; }
 
-/* ---------- splash handling ---------- */
-let splashShownAt = Date.now();
-const splashNotes = [
-  "Reconciling your balances…","Tallying debits and credits…","Opening the general ledger…","Checking every penny in the pocket…",
-  "Balancing the books…","Counting coins and crisp notes…","Matching inflows and outflows…","Auditing your latest entries…",
-  "Posting to the trial balance…","Sweeping stray loose change…","Closing the day's net flow…","Verifying cash & savings ledgers…",
-  "Setting up the chart of accounts…"
-];
-const splashNoteEl = document.getElementById('splashNote');
-if (splashNoteEl) splashNoteEl.textContent = splashNotes[Math.floor(Math.random() * splashNotes.length)];
+  /* ---------- splash ---------- */
+  var splashShownAt = Date.now();
+  var splashNotes = ["Reconciling your balances…","Tallying debits and credits…","Opening the general ledger…","Checking every penny in the pocket…","Balancing the books…","Counting coins and crisp notes…","Matching inflows and outflows…","Auditing your latest entries…","Posting to the trial balance…","Sweeping stray loose change…","Closing the day's net flow…","Verifying cash & savings ledgers…","Setting up the chart of accounts…"];
+  var splashNoteEl = document.getElementById('splashNote');
+  if (splashNoteEl) splashNoteEl.textContent = splashNotes[Math.floor(Math.random() * splashNotes.length)];
 
-function hideSplash() {
-  const s = document.getElementById('splash');
-  if (!s || s.dataset.done) return;
-  s.dataset.done = '1';
-  const wait = (localStorage.getItem(SKIP_SPLASH_KEY) === 'true' && sessionStorage.getItem('pl_splash_shown') === '1')
-               ? 0
-               : Math.max(0, 2000 - (Date.now() - splashShownAt));
-  setTimeout(() => {
-    if (hasAnyLockConfigured()) {
-      s.classList.add('gone');
-      if (typeof window.__openPocketLock === 'function') window.__openPocketLock(true);
-      setTimeout(() => s.classList.add('hide'), 360);
-      sessionStorage.setItem('pl_splash_shown', '1');
-      return;
-    }
-    if (s.dataset.done === '1' || riftEnabled() || !hasAnyLockConfigured() || riftEnabled()) {
-      // use the rift animation instead of a plain fade
+  function prefersReducedMotion(){ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  function hideSplash(){
+    var s = document.getElementById('splash');
+    if(!s || s.dataset.done) return;
+    s.dataset.done = '1';
+    var skip = localStorage.getItem(SKIP_SPLASH_KEY) === 'true' && sessionStorage.getItem('pl_splash_shown') === '1';
+    var wait = skip ? 0 : Math.max(0, 2000 - (Date.now() - splashShownAt));
+    setTimeout(function(){
+      if(hasAnyLockConfigured()){
+        s.classList.add('gone');
+        if(typeof window.__openPocketLock === 'function') window.__openPocketLock(true);
+        setTimeout(function(){ s.classList.add('hide'); }, 360);
+        sessionStorage.setItem('pl_splash_shown','1');
+        return;
+      }
+      if(skip || prefersReducedMotion() || typeof Rift === 'undefined'){
+        s.classList.add('gone');
+        setTimeout(function(){ s.classList.add('hide'); }, 360);
+        sessionStorage.setItem('pl_splash_shown','1');
+        return;
+      }
       Rift.play(
-        () => s.classList.add('gone'),
-        () => s.classList.add('hide')
+        function(){ s.classList.add('gone'); },
+        function(){ s.classList.add('hide'); sessionStorage.setItem('pl_splash_shown','1'); }
       );
-      sessionStorage.setItem('pl_splash_shown', '1');
-    } else {
-      s.classList.add('gone');
-      setTimeout(() => s.classList.add('hide'), 360);
-      sessionStorage.setItem('pl_splash_shown', '1');
-    }
-  }, wait);
-}
-window.addEventListener('load', hideSplash);
-setTimeout(hideSplash, 2000);
-
-/* ==============================================================
-   2️⃣  GLOBAL STATE & HELPERS
-   ============================================================== */
-let KEY = 'pocketledger.v1';
-let PENDING_KEY = 'ledger_pending_push';
-let MAX_WORDS = 1000;
-let state = { txs: [], cur: '$', updatedAt: 0 };
-let hasPendingPush = false;
-let syncInFlight = null;
-let openDetails = {};
-let editingIds = {};
-let searchQuery = '';
-let undoTimer = null;
-let undoneTx = null;
-
-/* ---------- word count helpers ---------- */
-function countWords(str) {
-  const t = String(str || '').trim();
-  return t ? t.split(/\s+/).length : 0;
-}
-function enforceWordLimit(str, maxWords) {
-  const txt = String(str || '');
-  const matches = txt.match(/\S+/g);
-  if (!matches || matches.length <= maxWords) return txt;
-  let count = 0, endIdx = txt.length, re = /\S+/g, m;
-  while ((m = re.exec(txt)) !== null) {
-    count++;
-    if (count === maxWords) {
-      endIdx = m.index + m[0].length;
-      break;
-    }
+    }, wait);
   }
-  return txt.slice(0, endIdx);
-}
+  window.addEventListener('load', hideSplash);
+  setTimeout(hideSplash, 2000);
 
-/* ---------- load / save ---------- */
-function load() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const d = JSON.parse(raw);
-      if (d && Array.isArray(d.txs)) {
-        state.txs = d.txs;
-        state.cur = d.cur || '$';
-        state.updatedAt = d.updatedAt || 0;
-      }
-    }
-  } catch (e) { /* ignore */ }
-  hasPendingPush = localStorage.getItem(PENDING_KEY) === 'true';
-  const tok = localStorage.getItem('ledger_token');
-  const gid = localStorage.getItem('ledger_gist');
-  const auto = localStorage.getItem('ledger_autosync') === 'true';
-  if (tok) document.getElementById('ghToken').value = tok;
-  if (gid) document.getElementById('ghGistId').value = gid;
-  document.getElementById('autoSyncToggle').checked = auto;
-  document.getElementById('skipSplashToggle').checked = localStorage.getItem(SKIP_SPLASH_KEY) === 'true';
-  document.getElementById('riftToggle').checked = riftEnabled();
-}
-function setPendingPush(val) {
-  hasPendingPush = !!val;
-  try { if (hasPendingPush) localStorage.setItem(PENDING_KEY, 'true'); else localStorage.removeItem(PENDING_KEY); } catch (e) {}
-}
-function save(skipAutoPush) {
-  state.updatedAt = Date.now();
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { alert('Could not save (storage full? Export a backup).'); }
-  if (!skipAutoPush && localStorage.getItem('ledger_autosync') === 'true') { setPendingPush(true); pushToCloud(true); }
-}
+  /* ---------- data ---------- */
+  var KEY = 'pocketledger.v1';
+  var PENDING_KEY = 'ledger_pending_push';
+  var MAX_WORDS = 1000;
+  var state = { txs: [], cur: '$', updatedAt: 0 };
+  var hasPendingPush = false;
+  var syncInFlight = null;
+  var openDetails = {};
+  var editingIds = {};
+  var searchQuery = '';
+  var undoTimer = null;
+  var undoneTx = null;
 
-/* ==============================================================
-   3️⃣  UI HELPERS & UI CONTROLS
-   ============================================================== */
-const $ = id => document.getElementById(id);
-const dayEl = $('day'), txDayEl = $('txDay'), filterSeg = $('filterSeg'), customRange = $('customRange');
-const startDateEl = $('startDate'), endDateEl = $('endDate');
-const fillIn = $('fillIn'), fillOut = $('fillOut'), numIn = $('numIn'), numOut = $('numOut');
-const netEl = $('net'); const fillIn2 = $('fillIn2'); const numIn2 = $('numIn2'); const netEl2 = $('net2');
-const addBtn = $('addBtn'); const addHint = $('addHint'); const listEl = $('list'); const recentListEl = $('recentList');
-const curInput = $('cur'); const curSym = $('curSym');
-const typeSeg = $('typeSeg'); const methodSelect = $('methodSelect'); const fromSelect = $('fromSelect');
-const toSelect = $('toSelect'); const standardMethod = $('standardMethod'); const transferMethod = $('transferMethod');
-const syncHint = $('syncHint'); const headerStatus = $('headerStatus'); const txCountEl = $('txCount');
-const refreshBtn = $('refreshBtn');
-const pdfRangeSeg = $('pdfRangeSeg'); const pdfAnchorWrap = $('pdfAnchorWrap');
-const pdfAnchorDate = $('pdfAnchorDate'); const pdfStartDate = $('pdfStartDate'); const pdfEndDate = $('pdfEndDate');
-const pdfModalBackdrop = $('pdfModalBackdrop'); const pdfPrintRoot = $('pdfPrintRoot');
-const txSearch = $('txSearch'); const toast = $('toast'); const toastMsg = $('toastMsg'); const toastUndo = $('toastUndo');
-
-/* ---------- UI helpers ---------- */
-function updateMainWordCounter() {
-  const enforced = enforceWordLimit(noteEl.value, MAX_WORDS);
-  if (enforced !== noteEl.value) noteEl.value = enforced;
-  const wc = countWords(noteEl.value);
-  wordCountText.textContent = wc.toLocaleString() + ' / 1,000 words';
-  wordCounter.classList.toggle('near-limit', wc >= 850 && wc < MAX_WORDS);
-  wordCounter.classList.toggle('at-limit', wc >= MAX_WORDS);
-}
-noteEl.addEventListener('input', updateMainWordCounter);
-
-/* ---------- navigation helpers ---------- */
-function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
-function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
-function setNavState(viewName) {
-  document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
-  pageTitle.textContent = viewTitles[viewName] || 'Pocket Ledger';
-}
-function applyViewInstant(viewName) {
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  setNavState(viewName);
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('leaving', 'rift-in'));
-  target.classList.add('rift-in', 'active');
-  render();
-}
-function switchView(viewName) {
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  if (riftBusy) { riftTarget = viewName; closeDrawer(); return; }
-  const currentActive = document.querySelector('.view.active');
-  if (!currentActive || currentActive === target || riftEnabled() || prefersReducedMotion()) {
-    switchViewFade(viewName);
-    return;
+  function countWords(str){ var t = String(str||'').trim(); if(!t) return 0; return t.split(/\s+/).length; }
+  function enforceWordLimit(str, maxWords){
+    var text = String(str||'');
+    var matches = text.match(/\S+/g);
+    if(!matches || matches.length <= maxWords) return text;
+    var count=0, endIdx=text.length, re=/\S+/g, m;
+    while((m = re.exec(text)) !== null){ count++; if(count===maxWords){ endIdx = m.index + m[0].length; break; } }
+    return text.slice(0, endIdx);
   }
-  if (viewSwitchTimer) { clearTimeout(viewSwitchTimer); viewSwitchTimer = null; }
-  closeDrawer(); riftBusy = true; riftTarget = viewName;
-  Rift.play(() => applyViewInstant(riftTarget), () => { riftBusy = false; });
-}
-
-/* ---------- view switching ---------- */
-function switchViewFade(viewName) {
-  const currentActive = document.querySelector('.view.active');
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
-  pageTitle.textContent = viewTitles[viewName] || 'Pocket Ledger';
-  closeDrawer();
-  if (viewSwitchTimer) { clearTimeout(viewSwitchTimer); viewSwitchTimer = null; }
-  currentActive.classList.add('leaving');
-  currentActive.classList.remove('active');
-  target.classList.remove('leaving');
-  target.classList.add('active');
-  render();
-  viewSwitchTimer = null;
-}
-
-/* ==============================================================
-   4️⃣  RIFT ANIMATION (pixel‑tear effect)
-   ============================================================== */
-const Rift = (function () {
-  const DURATION = 600; // ms
-  const DARK = '#121212';
-  const GLOW = ['#ffffff', '#ffffff', '#cccccc', '#999999'];
-  let canvas = null, ctx = null, running = false, rafId = 0, safetyTimer = 0;
-  let W = 0, H = 0, cols = 0, rows = 0, cell = 12;
-  let rnd = null, rnd2 = null, rowNoise = null, cxArr = null, thinArr = null;
-  let phase1 = 0, phase2 = 0, startT = 0, swapped = false, onSwap = null, onDone = null;
-
-  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
-  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-
-  function ensureCanvas() {
-    if (canvas) return;
-    canvas = document.createElement('canvas');
-    canvas.id = 'riftCanvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(canvas);
-    ctx = canvas.getContext('2d');
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(raw){ var d = JSON.parse(raw); if(d && Array.isArray(d.txs)){ state.txs=d.txs; state.cur=d.cur||'$'; state.updatedAt=d.updatedAt||0; } }
+    }catch(e){}
+    hasPendingPush = localStorage.getItem(PENDING_KEY) === 'true';
+    var tok = localStorage.getItem('ledger_token'), gid = localStorage.getItem('ledger_gist'), auto = localStorage.getItem('ledger_autosync') === 'true';
+    if(tok) document.getElementById('ghToken').value = tok;
+    if(gid) document.getElementById('ghGistId').value = gid;
+    document.getElementById('autoSyncToggle').checked = auto;
+    document.getElementById('skipSplashToggle').checked = localStorage.getItem(SKIP_SPLASH_KEY) === 'true';
+    document.getElementById('riftToggle').checked = riftEnabled();
   }
-
-  function setup() {
-    canvas.style.display = 'block';
-    W = canvas.clientWidth || window.innerWidth;
-    H = canvas.clientHeight || window.innerHeight;
-    canvas.width = W;
-    canvas.height = H;
-    cell = Math.max(10, Math.min(18, Math.round(W / 30)));
-    cols = Math.ceil(W / cell);
-    rows = Math.ceil(H / cell);
-    const n = cols * rows, i;
-    rnd = new Float32Array(n);
-    rnd2 = new Float32Array(n);
-    for (i = 0; i < n; i++) { rnd[i] = Math.random(); rnd2[i] = Math.random(); }
-    rowNoise = new Float32Array(rows);
-    cxArr = new Int16Array(rows);
-    thinArr = new Float32Array(rows);
-    for (i = 0; i < rows; i++) rowNoise[i] = Math.random();
-    phase1 = Math.random() * 6.283;
-    phase2 = Math.random() * 6.283;
+  function setPendingPush(val){ hasPendingPush = !!val; try{ if(hasPendingPush) localStorage.setItem(PENDING_KEY,'true'); else localStorage.removeItem(PENDING_KEY); }catch(e){} }
+  function save(skipAutoPush){
+    state.updatedAt = Date.now();
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){ alert('Could not save (storage full?). Export a backup.'); }
+    if(!skipAutoPush && localStorage.getItem('ledger_autosync') === 'true'){ setPendingPush(true); pushToCloud(true); }
   }
+  load();
 
-  function draw(t) {
-    const halfCols = cols / 2;
-    const ampCells = Math.max(2, cols * 0.07);
-    const maxHW = halfCols + ampCells + 7;
-
-    let g, nm, dustP, edgeA, fl, mid, sigma, r, dc, col, inner, kStart, kEnd, x, y, hw, thin, cx, inner, kStart, kEnd;
-
-    // ---- edges & dust -------------------------------------------------
-    const edges = [], dust = [];
-    for (let r = 0; r < rows; r++) {
-      const y = r * cell;
-      const thin = 2.0 + 1.6 * (0.5 + 0.5 * Math.sin(r * 0.33 + phase2)) + rowNoise[r] * 0.6;
-      const hw = thin + (maxHW - thin) * g;
-      const cx = Math.round(halfCols + ampCells * (0.65 * Math.sin(r * 0.11 + phase1 + t * 2.2) +
-                                            0.35 * Math.sin(r * 0.27 + phase2 - t * 1.5)));
-      cxArr[r] = cx; thinArr[r] = thin;
-
-      const inner = Math.floor(hw - nm - 2);
-      if (inner >= 0) {
-        const x0 = Math.max(0, (cx - inner) * cell);
-        const x1 = Math.min(W, (cx + inner + 1) * cell);
-        if (x1 > x0) ctx.clearRect(x0, y, x1 - x0, cell);
-      }
-
-      kStart = inner < 0 ? 0 : inner + 1;
-      kEnd = Math.ceil(hw + nm + 4);
-      for (let k = kStart; k <= kEnd; k++) {
-        for (let s = (k === 0 ? 1 : 0); s < 2; s++) {
-          const col = cx + (s ? k : -k);
-          if (col < 0 || col >= cols) continue;
-          const i = r * cols + col;
-          const d = k - (hw + (rnd[i] - 0.5) * 2 * nm);
-          x = col * cell;
-          if (d < 0) {
-            ctx.clearRect(x, y, cell, cell);
-            if (d > -1.25) edges.push(x, y, i);
-          } else if (d < 4 && rnd2[i] < dustP) {
-            dust.push(x, y, i);
-          }
-        }
-      }
-
-      // ---- dust -------------------------------------------------------
-      for (let i = 0; i < dust.length; i += 3) {
-        ctx.fillStyle = `rgba(153,153,153,${(0.12 + 0.3 * rnd[dust[i + 2]]).toFixed(2)})`;
-        ctx.fillRect(dust[i] + 1, dust[i + 1] + 1, cell - 2, cell - 2);
-      }
-
-      // ---- edge glow -------------------------------------------------
-      if (edgeA > 0.02) {
-        ctx.globalAlpha = edgeA;
-        ctx.fillStyle = 'rgba(255,255,255,0.16)';
-        for (let i = 0; i < edges.length; i += 3) {
-          ctx.fillRect(edges[i] - cell * 0.7, edges[i + 1] - cell * 0.7, cell * 2.4, cell * 2.4);
-        }
-        for (let i = 0; i < edges.length; i += 3) {
-          const ri = rnd2[edges[i + 2]];
-          ctx.fillStyle = ((ri + t * 7) % 1 < 0.16) ? '#ffffff' : GLOW[Math.floor(ri * GLOW.length) % GLOW.length];
-          ctx.fillRect(edges[i] + 1, edges[i + 1] + 1, cell - 2, cell - 2);
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      // ---- flare (core) ---------------------------------------------
-      const fl = Math.sin(Math.PI * clamp01((t - 0.36) / 0.30));
-      if (fl > 0.02) {
-        fl = Math.pow(fl, 1.4);
-        const mid = rows * 0.5 + Math.sin(phase1) * rows * 0.1;
-        const sigma = rows * (0.10 + 0.22 * fl);
-        for (let r = 0; r < rows; r++) {
-          const ir = fl * Math.exp(-Math.pow((r - mid) / sigma, 2));
-          if (ir < 0.04) continue;
-          const span = Math.ceil(thinArr[r] * 0.7 + 2 * fl);
-          for (let dc = -span; dc <= span; dc++) {
-            const col = cxArr[r] + dc;
-            if (col < 0 || col >= cols) continue;
-            const i = r * cols + col;
-            if (rnd[i] > ir + 0.25) continue;
-            const a = clamp01(ir * (1.15 - Math.abs(dc) / (span + 1)));
-            if (a < 0.05) continue;
-            ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
-            ctx.fillRect(col * cell + 1, r * cell + 1, cell - 2, cell - 2);
-          }
-        }
-      }
-    }
-
-    // ---- green pixel dust (greenish) -------------------------------
-    for (let i = 0; i < dust.length; i += 3) {
-      ctx.fillStyle = `rgba(153,153,153,${(0.12 + 0.3 * rnd[dust[i + 2]]).toFixed(2)})`;
-      ctx.fillRect(dust[i] + 1, dust[i + 1] + 1, cell - 2, cell - 2);
-    }
+  function toDateStr(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function todayStr(){ return toDateStr(new Date()); }
+  function getTimeZoneAbbr(dateObj){
+    try{ var parts = new Intl.DateTimeFormat('en-US',{timeZoneName:'short'}).formatToParts(dateObj); for(var i=0;i<parts.length;i++) if(parts[i].type==='timeZoneName' && parts[i].value) return parts[i].value; }catch(e){}
+    var offsetMin = -dateObj.getTimezoneOffset(); var sign = offsetMin>=0?'+':'-'; var absMin=Math.abs(offsetMin);
+    return 'UTC'+sign+String(Math.floor(absMin/60)).padStart(2,'0')+':'+String(absMin%60).padStart(2,'0');
   }
-
-  function frame(now) {
-    if (!running) return;
-    const t = clamp01((now - startT) / DURATION);
-    if (!swapped && t >= 0.48) { swapped = true; if (onSwap) onSwap(); }
-    draw(t);
-    if (t >= 1) { finish(); return; }
-    rafId = requestAnimationFrame(frame);
+  function formatTimeHmsTz(ts, fallbackTz){
+    if(!ts && ts!==0) return '';
+    var d = new Date(ts); if(isNaN(d.getTime())) return '';
+    var tz = fallbackTz || getTimeZoneAbbr(d);
+    return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+' '+tz;
   }
+  function fmt(cents){ var neg=cents<0; var v=Math.abs(cents)/100; return (neg?'-':'')+state.cur+v.toFixed(2); }
+  function parseAmt(v){ var n=parseFloat(String(v).replace(',','.')); if(!isFinite(n)||n<=0) return null; return Math.round(n*100); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function cap(s){ s=String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); }
 
-  function finish() {
-    if (!running) return;
-    running = false;
-    cancelAnimationFrame(rafId);
-    clearTimeout(safetyTimer);
-    if (!swapped) { swapped = true; if (onSwap) onSwap(); }
-    canvas.style.display = 'none';
-    const cb = onDone; onSwap = null; onDone = null;
-    if (cb) cb();
-  }
+  var $ = function(id){ return document.getElementById(id); };
+  var totalEl=$('total'), bAcc=$('b-account'), bSav=$('b-savings'), bCash=$('b-cash'), bCoins=$('b-coins');
+  var dayEl=$('day'), txDayEl=$('txDay'), filterSeg=$('filterSeg'), customRange=$('customRange'), startDateEl=$('startDate'), endDateEl=$('endDate');
+  var fillIn=$('fillIn'), fillOut=$('fillOut'), numIn=$('numIn'), numOut=$('numOut'), netEl=$('net');
+  var amountEl=$('amount'), noteEl=$('note'), wordCounter=$('wordCounter'), wordCountText=$('wordCountText');
+  var addBtn=$('addBtn'), addHint=$('addHint'), listEl=$('list'), recentListEl=$('recentList');
+  var curInput=$('cur'), curSym=$('curSym');
+  var typeSeg=$('typeSeg'), methodSelect=$('methodSelect'), fromSelect=$('fromSelect'), toSelect=$('toSelect');
+  var standardMethod=$('standardMethod'), transferMethod=$('transferMethod');
+  var syncHint=$('syncHint'), headerStatus=$('headerStatus'), txCountEl=$('txCount'), refreshBtn=$('refreshBtn');
+  var pdfRangeSeg=$('pdfRangeSeg'), pdfAnchorWrap=$('pdfAnchorWrap'), pdfCustomWrap=$('pdfCustomWrap');
+  var pdfAnchorDate=$('pdfAnchorDate'), pdfStartDate=$('pdfStartDate'), pdfEndDate=$('pdfEndDate');
+  var pdfModalBackdrop=$('pdfModalBackdrop'), pdfPrintRoot=$('pdfPrintRoot');
+  var txSearch=$('txSearch'), toast=$('toast'), toastMsg=$('toastMsg'), toastUndo=$('toastUndo');
 
-  function play(swapCb, doneCb) {
-    ensureCanvas();
-    setup();
-    running = true;
-    swapped = false;
-    onSwap = swapCb;
-    onDone = doneCb;
-    startT = performance.now();
-    safetyTimer = setTimeout(finish, DURATION + 600);
-    rafId = requestAnimationFrame(frame);
-  }
+  var curType='in', scope='day', pdfScope='day';
+  var viewSwitchTimer = null;
 
-  return { play };
-})();
-
-/* ==============================================================
-   5️⃣  MAIN APP LOGIC
-   ============================================================== */
-document.addEventListener('DOMContentLoaded', () => {
-  /* ---------- UI elements ---------- */
-  const drawer = $('drawer'), backdrop = $('drawerBackdrop'), pageTitle = $('pageTitle');
-  const viewTitles = { dashboard: 'Dashboard', transactions: 'Transactions', sync: 'Cloud Sync', io: 'Import / Export', settings: 'Settings' };
-  const dayEl = $('day'), txDayEl = $('txDay'), filterSeg = $('filterSeg'), customRange = $('customRange');
-  const startDateEl = $('startDate'); const endDateEl = $('endDate');
-  const fillIn = $('fillIn'); const fillOut = $('fillOut'); const numIn = $('numIn'); const numOut = $('numOut');
-  const netEl = $('net'); const fillIn2 = $('fillIn2'); const numIn2 = $('numIn2'); const netEl2 = $('net2');
-  const addBtn = $('addBtn'); const addHint = $('addHint'); const listEl = $('list'); const recentListEl = $('recentList');
-  const curInput = $('cur'); const curSym = $('curSym');
-  const typeSeg = $('typeSeg'); const methodSelect = $('methodSelect'); const fromSelect = $('fromSelect');
-  const toSelect = $('toSelect'); const standardMethod = $('standardMethod'); const transferMethod = $('transferMethod');
-  const syncHint = $('syncHint'); const headerStatus = $('headerStatus'); const txCountEl = $('txCount');
-  const refreshBtn = $('refreshBtn');
-  const pdfRangeSeg = $('pdfRangeSeg'); const pdfAnchorWrap = $('pdfAnchorWrap');
-  const pdfAnchorDate = $('pdfAnchorDate'); const pdfStartDate = $('pdfStartDate'); const pdfEndDate = $('pdfEndDate');
-  const pdfModalBackdrop = $('pdfModalBackdrop'); const pdfPrintRoot = $('pdfPrintRoot');
-  const txSearch = $('txSearch'); const toast = $('toast'); const toastMsg = $('toastMsg'); const toastUndo = $('toastUndo');
-
-  /* ---------- initialise UI ---------- */
   dayEl.value = todayStr(); txDayEl.value = todayStr(); startDateEl.value = todayStr(); endDateEl.value = todayStr();
   pdfAnchorDate.value = todayStr(); pdfStartDate.value = todayStr(); pdfEndDate.value = todayStr();
-  curInput.value = state.cur; updateMainWordCounter(); updatePdfRangeUI(); syncSecurityUi(); render(); updateOnlineStatus();
 
-  /* ---------- navigation ---------- */
-  const openDrawer = () => { drawer.classList.add('open'); backdrop.classList.add('open'); };
-  const closeDrawer = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); };
-  $('openDrawer').addEventListener('click', openDrawer);
-  $('closeDrawer').addEventListener('click', closeDrawer);
-  backdrop.addEventListener('click', closeDrawer);
-
-  /* ---------- rift animation ---------- */
-  let riftBusy = false, riftTarget = null;
-  function setNavState(viewName) {
-    document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
-    pageTitle.textContent = viewTitles[viewName] || 'Pocket Ledger';
-  }
-  function applyViewInstant(viewName) {
-    const target = $(`view-${viewName}`);
-    if (!target) return;
-    setNavState(viewName);
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('leaving', 'rift-in'));
-    target.classList.add('rift-in', 'active');
-    render();
-  }
-  function switchViewFade(viewName) {
-    const currentActive = document.querySelector('.view.active');
-    const target = $(`view-${viewName}`);
-    if (!target) return;
-    document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
-    pageTitle.textContent = viewTitles[viewName] || 'Pocket Ledger';
-    closeDrawer();
-    if (viewSwitchTimer) { clearTimeout(viewSwitchTimer); viewSwitchTimer = null; }
-    currentActive.classList.add('leaving');
-    currentActive.classList.remove('active');
-    target.classList.remove('leaving');
-    target.classList.add('active');
-    render();
-    viewSwitchTimer = null;
-}
-function switchView(viewName) {
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  if (riftBusy) { riftTarget = viewName; closeDrawer(); return; }
-  const currentActive = document.querySelector('.view.active');
-  if (!currentActive || currentActive === target || riftEnabled() || !riftEnabled()) {
-    switchViewFade(viewName);
-    return;
-  }
-  if (viewSwitchTimer) { clearTimeout(viewSwitchTimer); viewSwitchTimer = null; }
-  closeDrawer(); riftBusy = true; riftTarget = viewName;
-  Rift.play(() => applyViewInstant(riftTarget), () => { riftBusy = false; });
-}
-
-/* ==============================================================
-   6️⃣  PDF MODAL (iPhone‑safe) – NEW IMPLEMENTATION
-   ============================================================== */
-function updatePdfRangeUI() {
-  Array.from(pdfRangeSeg.children).forEach(btn => btn.classList.toggle('active', btn.dataset.range === pdfScope));
-  pdfCustomWrap.style.display = pdfScope === 'custom' ? 'flex' : 'none';
-  pdfAnchorWrap.style.display = (pdfScope === 'all' || pdfScope === 'custom') ? 'none' : 'flex';
-}
-pdfRangeSeg.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-range]');
-  if (!btn) return;
-  pdfScope = btn.dataset.range;
-  updatePdfRangeUI();
-});
-
-/* ---------- PDF modal helpers ---------- */
-function buildPdfStatementHtml(filtered, periodMeta) {
-  const sIn = 0, sOut = 0;
-  for (let i = 0; i < filtered.length; i++) {
-    const item = filtered[i];
-    if (item.type === 'in') sIn += item.cents;
-    else if (item.type === 'out') sOut += item.cents;
-  }
-  const net = sIn - sOut;
-  const acctBal = balances();
-  const totalPocket = acctBal.account + acctBal.savings + acctBal.cash + acctBal.coins;
-  const nowGen = new Date();
-  const generatedOn = nowGen.toLocaleString() + ' (' + getTimeZoneAbbr(nowGen) + ')';
-
-  let rowsHtml = '';
-  for (let j = 0; j < filtered.length; j++) {
-    const t = filtered[j];
-    const isIn = t.type === 'in', isOut = t.type === 'out';
-    const typeText = isIn ? 'Inflow' : (isOut ? 'Outflow' : 'Transfer');
-    const typeCls = isIn ? 'pdf-type-in' : (isOut ? 'pdf-type-out' : 'pdf-type-transfer');
-    const sign = isIn ? '+' : (isOut ? '−' : '⇄');
-    const safeMethod = cap(t.method || 'account');
-    const acctCol = t.type === 'transfer' ? (safeMethod + ' → ' + cap(t.toMethod || 'savings')) : safeMethod;
-    const timeStr = t.timeHms ? (t.timeHms + (t.tz ? ' ' + t.tz : '')) : formatTimeHmsTz(t.ts, t.tz);
-    const descText = (t.note || '').trim();
-
-    rowsHtml += `<tr>` +
-      `<td style="white-space:nowrap;"><div><strong>${esc(t.date)}</strong></div>` +
-        (timeStr ? `<div style="font-size:9.5px;color:#555555;">${esc(timeStr)}</div>` : '') +
-      '</td>` +
-      `<td><span class="pdf-type-pill ${typeCls}">${typeText}</span></td>` +
-      `<td>${esc(acctCol)}</td>` +
-      `<td class="pdf-desc-cell">${descText ? esc(descText) : '<span style="color:#888888;">—</span>'}</td>` +
-      `<td class="num-col" style="font-weight:700;">${sign + fmt(t.cents)}</td>` +
-    `</tr>`;
-  }
-
-  const netFormatted = (net > 0 ? '+' : '') + fmt(net);
-  return `<div class="pdf-watermark">Pocket Ledger</div>` +
-    `<div class="pdf-doc">` +
-      `<div class="pdf-head"><div><div class="pdf-brand">Pocket Ledger</div><div class="pdf-sub">Official Transaction Statement</div></div>` +
-        `<div class="pdf-meta-right"><div><strong>Period:</strong> ${esc(periodMeta.label)}</div>` +
-          `<div><strong>Transactions:</strong> ${filtered.length}</div><div><strong>Generated:</strong> ${esc(generatedOn)}</div></div>` +
-      `</div>` +
-      `<div class="pdf-summary-grid">` +
-        `<div class="pdf-sum-card"><div class="pdf-sum-lbl">Total Inflow</div><div class="pdf-sum-val">+${fmt(sIn)}</div></div>` +
-        `<div class="pdf-sum-card"><div class="pdf-sum-lbl">Total Outflow</div><div class="pdf-sum-val">−${fmt(sOut)}</div></div>` +
-        `<div class="pdf-sum-card"><div class="pdf-sum-lbl">Period Total</div><div class="pdf-sum-val">${netFormatted}</div></div>` +
-        `<div class="pdf-sum-card"><div class="pdf-sum-lbl">Total in Pocket</div><div class="pdf-sum-val">${fmt(totalPocket)}</div></div>` +
-      `</div>` +
-      `<div class="pdf-acct-bar">` +
-        `<span><strong>Account:</strong> ${fmt(acctBal.account)}</span>` +
-        `<span><strong>Savings:</strong> ${fmt(acctBal.savings)}</span>` +
-        `<span><strong>Cash:</strong> ${fmt(acctBal.cash)}</span>` +
-        `<span><strong>Coins:</strong> ${fmt(acctBal.coins)}</span>` +
-      `</div>` +
-      `<table class="pdf-table">` +
-        `<thead>` +
-          `<tr>` +
-            `<th style="width:18%;">Date &amp; Time</th>` +
-            `<th style="width:12%;">Type</th>` +
-            `<th style="width:17%;">Account</th>` +
-            `<th style="width:37%;">Description</th><th class="num-col" style="width:16%;">Amount</th>` +
-        `</tr>` +
-      `</thead>` +
-        `${rowsHtml}` +
-        `<tr class="pdf-period-total-row"><td colspan="4">Total Amount for Selected Period (${esc(periodMeta.label)})</td><td class="num-col">${netFormatted}</td></tr>` +
-      `</tbody></table>` +
-      `<div class="pdf-foot"><span>Pocket Ledger — Personal Financial Record</span>` +
-        `<span>Currency: ${esc(state.cur)}</span></div>` +
-      `</div>`;
-}
-
-function openPdfModal(htmlStr) {
-  pdfPrintRoot.innerHTML = htmlStr;
-  pdfModalBackdrop.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  const scrollBox = $('pdfPreviewScroll');
-  if (scrollBox) scrollBox.scrollTop = 0;
-}
-function closePdfModal() {
-  pdfModalBackdrop.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-/* ==============================================================
-   7️⃣  PDF MODAL – iPhone‑friendly implementation
-   ============================================================== */
-function triggerSafePrint() {
-  const prevTitle = document.title;
-  document.title = `Pocket-Ledger-Statement-${todayStr()}`;
-  try { window.print(); } catch (e) { alert('Use Safari Share (↑) → Print, then Save to Files.'); }
-  setTimeout(() => document.title = prevTitle, 600);
-}
-$('pdfTriggerPrint').addEventListener('click', triggerSafePrint);
-$('pdfCloseModal').addEventListener('click', closePdfModal);
-pdfModalBackdrop.addEventListener('click', e => { if (e.target === pdfModalBackdrop) closePdfModal(); });
-
-/* ---------- Save‑to‑Files button (iOS share sheet) ---------- */
-function saveToFiles() {
-  const html = $('pdfPrintRoot').innerHTML;
-  const iframe = document.createElement('iframe');
-  iframe.style.position = 'absolute';
-  iframe.style.top = '-9999px';
-  iframe.style.left = '-9999px';
-  iframe.style.width = '0';
-  iframe.style.height = '0';
-  iframe.style.border = '0';
-  document.body.appendChild(iframe);
-  iframe.contentWindow.document.open();
-  iframe.contentWindow.document.write(`<!DOCTYPE html><html><head><style>
-    body{margin:0;padding:0;font-size:12px;color:#111;background:#fff;}
-    .pdf-doc{width:800px;margin:0 auto;padding:20px;}
-  </style></head><body><div class="pdf-doc">${html}</div></body></html>`);
-  iframe.contentWindow.document.close();
-  setTimeout(() => {
-    iframe.contentWindow.focus();
-    iframe.contentWindow.print();
-    document.body.removeChild(iframe);
-  }, 500);
-}
-
-/* ==============================================================
-   8️⃣  HAPTIC FEEDBACK (robust version)
-   ============================================================== */
-function haptic(ms = 15) {
-  if (navigator.vibrate) {
-    try { navigator.vibrate(ms); } catch (e) { /* ignore */ }
-  } else {
-    // fallback visual flash (red overlay)
-    const flash = document.createElement('div');
-    flash.id = 'haptic-flash';
-    flash.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,0,0,0.5);z-index:9999;animation:flash 0.2s';
-    document.body.appendChild(flash);
-    setTimeout(() => flash.remove(), 300);
-  }
-}
-
-/* ==============================================================
-   9️⃣  MAIN APP LOGIC (transaction handling, UI, etc.)
-   ============================================================== */
-document.addEventListener('DOMContentLoaded', () => {
-  /* ---------- UI elements ---------- */
-  const drawer = $('drawer'), backdrop = $('drawerBackdrop'), pageTitle = $('pageTitle');
-  const viewTitles = { dashboard: 'Dashboard', transactions: 'Transactions', sync: 'Cloud Sync', io: 'Import / Export', settings: 'Settings' };
-  const dayEl = $('day'); const txDayEl = $('txDay'); const filterSeg = $('filterSeg'); const customRange = $('customRange');
-  const startDateEl = $('startDate'); const endDateEl = $('endDate');
-  const fillIn = $('fillIn'); const fillOut = $('fillOut'); const numIn = $('numIn'); const numOut = $('numOut');
-  const netEl = $('net'); const fillIn2 = $('fillIn2'); const numIn2 = $('numIn2'); const netEl2 = $('net2');
-  const addBtn = $('addBtn'); const addHint = $('addHint'); const listEl = $('list'); const recentListEl = $('recentList');
-  const curInput = $('cur'); const curSym = $('curSym');
-  const typeSeg = $('typeSeg'); const methodSelect = $('methodSelect'); const fromSelect = $('fromSelect');
-  const toSelect = $('toSelect'); const standardMethod = $('standardMethod'); const transferMethod = $('transferMethod');
-  const syncHint = $('syncHint'); const headerStatus = $('headerStatus'); const txCountEl = $('txCount');
-  const refreshBtn = $('refreshBtn');
-  const pdfRangeSeg = $('pdfRangeSeg'); const pdfAnchorWrap = $('pdfAnchorWrap');
-  const pdfAnchorDate = $('pdfAnchorDate'); const pdfStartDate = $('pdfStartDate'); const pdfEndDate = $('pdfEndDate');
-  const pdfModalBackdrop = $('pdfModalBackdrop'); const pdfPrintRoot = $('pdfPrintRoot');
-  const txSearch = $('txSearch'); const toast = $('toast'); const toastMsg = $('toastMsg'); const toastUndo = $('toastUndo');
-
-  /* ---------- UI helpers ---------- */
-  function updateMainWordCounter() {
-    const enforced = enforceWordLimit(noteEl.value, MAX_WORDS);
-    if (enforced !== noteEl.value) noteEl.value = enforced;
-    const wc = countWords(noteEl.value);
-    wordCountText.textContent = wc.toLocaleString() + ' / 1,000 words';
-    wordCounter.classList.toggle('near-limit', wc >= 850 && wc < MAX_WORDS);
-    wordCounter.classList.toggle('at-limit', wc >= MAX_WORDS);
-}
-noteEl.addEventListener('input', updateMainWordCounter);
-
-/* ---------- navigation helpers ---------- */
-function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); }
-function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
-function setNavState(viewName) {
-  document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
-  pageTitle.textContent = viewTitles[viewName] || 'Pocket Ledger';
-}
-function applyViewInstant(viewName) {
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  setNavState(viewName);
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('leaving', 'rift-in'));
-  target.classList.add('rift-in', 'active');
-  render();
-}
-function switchViewFade(viewName) {
-  const currentActive = document.querySelector('.view.active');
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
-  pageTitle.textContent = viewTitles[viewName] || 'Pocket Ledger';
-  closeDrawer();
-  if (viewSwitchTimer) { clearTimeout(viewSwitchTimer); viewSwitchTimer = null; }
-  currentActive.classList.add('leaving');
-  currentActive.classList.remove('active');
-  target.classList.remove('leaving');
-  target.classList.add('active');
-  render();
-  viewSwitchTimer = null;
-}
-function switchView(viewName) {
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  if (riftBusy) { riftTarget = viewName; closeDrawer(); return; }
-  const currentActive = document.querySelector('.view.active');
-  if (!currentActive || currentActive === target || riftEnabled() || !riftEnabled()) {
-    switchViewFade(viewName);
-    return;
-  }
-  if (viewSwitchTimer) { clearTimeout(viewSwitchTimer); viewSwitchTimer = null; }
-  closeDrawer(); riftBusy = true; riftTarget = viewName;
-  Rift.play(() => applyViewInstant(riftTarget), () => { riftBusy = false; });
-}
-
-/* ==============================================================
-   6️⃣  RIFT ANIMATION (pixel‑tear effect)
-   ============================================================== */
-const Rift = (function () {
-  const DURATION = 600;
-  const DARK = '#121212';
-  const GLOW = ['#ffffff', '#ffffff', '#cccccc', '#999999'];
-  let canvas = null, ctx = null, running = false, rafId = 0, safetyTimer = 0;
-  let W = 0, H = 0, cols = 0, rows = 0, cell = 12;
-  let rnd = null, rnd2 = null, rowNoise = null, cxArr = null, thinArr = null;
-  let phase1 = 0, phase2 = 0, startT = 0, swapped = false, onSwap = null, onDone = null;
-
-  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
-  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-
-  function ensureCanvas() {
-    if (canvas) return;
-    canvas = document.createElement('canvas');
-    canvas.id = 'riftCanvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(canvas);
-    ctx = canvas.getContext('2d');
-  }
-
-  function setup() {
-    canvas.style.display = 'block';
-    W = canvas.clientWidth || window.innerWidth;
-    H = canvas.clientHeight || window.innerHeight;
-    canvas.width = W;
-    canvas.height = H;
-    cell = Math.max(10, Math.min(18, Math.round(W / 30)));
-    cols = Math.ceil(W / cell);
-    rows = Math.ceil(H / cell);
-    const n = cols * rows, i;
-    rnd = new Float32Array(n);
-    rnd2 = new Float32Array(n);
-    for (i = 0; i < n; i++) { rnd[i] = Math.random(); rnd2[i] = Math.random(); }
-    rowNoise = new Float32Array(rows);
-    cxArr = new Int16Array(rows);
-    thinArr = new Float32Array(rows);
-    for (i = 0; i < rows; i++) rowNoise[i] = Math.random();
-    phase1 = Math.random() * 6.283;
-    phase2 = Math.random() * 6.283;
-  }
-
-  function draw(t) {
-    const halfCols = cols / 2;
-    const ampCells = Math.max(2, cols * 0.07);
-    const maxHW = halfCols + ampCells + 7;
-
-    let g, nm, dustP, edgeA, fl, mid, sigma, r, cx, inner, kStart, kEnd, x, y, hw, thin, cx, inner, kStart, kEnd;
-
-    // ---- edges & dust -------------------------------------------------
-    const edges = [], dust = [];
-    for (let r = 0; r < rows; r++) {
-      const y = r * cell;
-      const thin = 2.0 + 1.6 * (0.5 + 0.5 * Math.sin(r * 0.33 + phase2)) + rowNoise[r] * 0.6;
-      const hw = thin + (maxHW - thin) * g;
-      const cx = Math.round(halfCols + ampCells * (0.65 * Math.sin(r * 0.11 + phase1 + t * 2.2) +
-                                            0.35 * Math.sin(r * 0.27 + phase2 - t * 1.5)));
-      cxArr[r] = cx; thinArr[r] = thin;
-
-      const inner = Math.floor(hw - nm - 2);
-      if (inner >= 0) {
-        const x0 = Math.max(0, (cx - inner) * cell);
-        const x1 = Math.min(W, (cx + inner + 1) * cell);
-        if (x1 > x0) ctx.clearRect(x0, y, x1 - x0, cell);
-      }
-
-      kStart = inner < 0 ? 0 : inner + 1;
-      kEnd = Math.ceil(hw + nm + 4);
-      for (let k = kStart; k <= kEnd; k++) {
-        for (let s = (k === 0 ? 1 : 0); s < 2; s++) {
-          const col = cx + (s ? k : -k);
-          if (col < 0 || col >= cols) continue;
-          const i = r * cols + col;
-          const d = k - (hw + (rnd[i] - 0.5) * 2 * nm);
-          x = col * cell;
-          if (d < 0) {
-            ctx.clearRect(x, y, cell, cell);
-            if (d > -1.25) edges.push(x, y, i);
-          } else if (d < 4 && rnd2[i] < dustP) {
-            dust.push(x, y, i);
-          }
-        }
-      }
-
-      // ---- dust -------------------------------------------------------
-      for (let i = 0; i < dust.length; i += 3) {
-        ctx.fillStyle = `rgba(153,153,153,${(0.12 + 0.3 * rnd[dust[i + 2]]).toFixed(2)})`;
-        ctx.fillRect(dust[i] + 1, dust[i + 1] + 1, cell - 2, cell - 2);
-      }
-
-      // ---- edge glow -------------------------------------------------
-      if (edgeA > 0.02) {
-        ctx.globalAlpha = edgeA;
-        ctx.fillStyle = 'rgba(255,255,255,0.16)';
-        for (let i = 0; i < edges.length; i += 3) {
-          ctx.fillRect(edges[i] - cell * 0.7, edges[i + 1] - cell * 0.7, cell * 2.4, cell * 2.4);
-        }
-        for (let i = 0; i < edges.length; i += 3) {
-          const ri = rnd2[edges[i + 2]];
-          ctx.fillStyle = ((ri + t * 7) % 1 < 0.16) ? '#ffffff' : GLOW[Math.floor(ri * GLOW.length) % GLOW.length];
-          ctx.fillRect(edges[i] + 1, edges[i + 1] + 1, cell - 2, cell - 2);
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      // ---- flare (core) ---------------------------------------------
-      const fl = Math.sin(Math.PI * clamp01((t - 0.36) / 0.30));
-      if (fl > 0.02) {
-        fl = Math.pow(fl, 1.4);
-        const mid = rows * 0.5 + Math.sin(phase1) * rows * 0.1;
-        const sigma = rows * (0.10 + 0.22 * fl);
-        for (let r = 0; r < rows; r++) {
-          const ir = fl * Math.exp(-Math.pow((r - mid) / sigma, 2));
-          if (ir < 0.04) continue;
-          const span = Math.ceil(thinArr[r] * 0.7 + 2 * fl);
-          for (let dc = -span; dc <= span; dc++) {
-            const col = cxArr[r] + dc;
-            if (col < 0 || col >= cols) continue;
-            const i = r * cols + col;
-            if (rnd[i] > ir + 0.25) continue;
-            const a = clamp01(ir * (1.15 - Math.abs(dc) / (span + 1)));
-            if (a < 0.05) continue;
-            ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
-            ctx.fillRect(col * cell + 1, r * cell + 1, cell - 2, cell - 2);
-          }
-        }
-      }
-    }
-
-    function frame(now) {
-      if (!running) return;
-      const t = clamp01((now - startT) / DURATION);
-      if (!swapped && t >= 0.48) { swapped = true; if (onSwap) onSwap(); }
-      draw(t);
-      if (t >= 1) { finish(); return; }
-      rafId = requestAnimationFrame(frame);
-    }
-
-    function finish() {
-      if (!running) return;
-      running = false;
-      cancelAnimationFrame(rafId);
-      clearTimeout(safetyTimer);
-      if (!swapped) { swapped = true; if (onSwap) onSwap(); }
-      canvas.style.display = 'none';
-      const cb = onDone; onSwap = null; onDone = null;
-      if (cb) cb();
-    }
-
-    function play(swapCb, doneCb) {
-      ensureCanvas();
-      setup();
-      running = true;
-      swapped = false;
-      onSwap = swapCb;
-      onDone = doneCb;
-      startT = performance.now();
-      safetyTimer = setTimeout(finish, DURATION + 600);
-      rafId = requestAnimationFrame(frame);
-    }
-
-    return { play };
-  })();
-
-/* ==============================================================
-   7️⃣  MAIN APP LOGIC
-   ============================================================== */
-document.addEventListener('DOMContentLoaded', () => {
-  /* ---------- UI elements ---------- */
-  const drawer = $('drawer'), backdrop = $('drawerBackdrop'), pageTitle = $('pageTitle');
-  const viewTitles = { dashboard: 'Dashboard', transactions: 'Transactions', sync: 'Cloud Sync', io: 'Import / Export', settings: 'Settings' };
-  const dayEl = $('day'); const txDayEl = $('txDay'); const filterSeg = $('filterSeg'); const customRange = $('customRange');
-  const startDateEl = $('startDate'); const endDateEl = $('endDate');
-  const fillIn = $('fillIn'); const fillOut = $('fillOut'); const numIn = $('numIn'); const numOut = $('numOut');
-  const netEl = $('net'); const fillIn2 = $('fillIn2'); const numIn2 = $('numIn2'); const netEl2 = $('net2');
-  const addBtn = $('addBtn'); const addHint = $('addHint'); const listEl = $('list'); const recentListEl = $('recentList');
-  const curInput = $('cur'); const curSym = $('curSym');
-  const typeSeg = $('typeSeg'); const methodSelect = $('methodSelect'); const fromSelect = $('fromSelect');
-  const toSelect = $('toSelect'); const standardMethod = $('standardMethod'); const transferMethod = $('transferMethod');
-  const syncHint = $('syncHint'); const headerStatus = $('headerStatus'); const txCountEl = $('txCount');
-  const refreshBtn = $('refreshBtn');
-  const pdfRangeSeg = $('pdfRangeSeg'); const pdfAnchorWrap = $('pdfAnchorWrap');
-  const pdfAnchorDate = $('pdfAnchorDate'); const pdfStartDate = $('pdfStartDate'); const pdfEndDate = $('pdfEndDate');
-  const pdfModalBackdrop = $('pdfModalBackdrop'); const pdfPrintRoot = $('pdfPrintRoot');
-  const txSearch = $('txSearch'); const toast = $('toast'); const toastMsg = $('toastMsg'); const toastUndo = $('toastUndo');
-
-  /* ---------- UI helpers ---------- */
-  function updateMainWordCounter() {
-    const enforced = enforceWordLimit(noteEl.value, MAX_WORDS);
-    if (enforced !== noteEl.value) noteEl.value = enforced;
-    const wc = countWords(noteEl.value);
+  function updateMainWordCounter(){
+    var enforced = enforceWordLimit(noteEl.value, MAX_WORDS);
+    if(enforced !== noteEl.value) noteEl.value = enforced;
+    var wc = countWords(noteEl.value);
     wordCountText.textContent = wc.toLocaleString() + ' / 1,000 words';
     wordCounter.classList.toggle('near-limit', wc >= 850 && wc < MAX_WORDS);
     wordCounter.classList.toggle('at-limit', wc >= MAX_WORDS);
   }
   noteEl.addEventListener('input', updateMainWordCounter);
 
-  /* ---------- navigation helpers ---------- */
-  const openDrawer = () => { drawer.classList.add('open'); backdrop.classList.add('open'); }
-  function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); }
-  function setNavState(viewName) {
-    document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
-    pageTitle.textContent = viewTitles[viewName] || 'Pocket Ledger';
-}
-function applyViewInstant(viewName) {
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  setNavState(viewName);
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('leaving', 'rift-in'));
-  target.classList.add('rift-in', 'active');
-  render();
-}
-function switchViewFade(viewName) {
-  const currentActive = document.querySelector('.view.active');
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
-  pageTitle.textContent = viewTitles[viewName] || 'Pocket Ledger';
-  closeDrawer();
-  if (viewSwitchTimer) { clearTimeout(viewSwitchTimer); viewSwitchTimer = null; }
-  currentActive.classList.add('leaving');
-  currentActive.classList.remove('active');
-  target.classList.remove('leaving');
-  target.classList.add('active');
-  render();
-  viewSwitchTimer = null;
-}
-function switchView(viewName) {
-  const target = $(`view-${viewName}`);
-  if (!target) return;
-  if (riftBusy) { riftTarget = viewName; closeDrawer(); return; }
-  const currentActive = document.querySelector('.view.active');
-  if (!currentActive || currentActive === target || riftEnabled() || !riftEnabled()) {
-    switchViewFade(viewName);
-    return;
-  }
-  if (viewSwitchTimer) { clearTimeout(viewSwitchTimer); viewSwitchTimer = null; }
-  closeDrawer(); riftBusy = true; riftTarget = viewName;
-  Rift.play(() => applyViewInstant(riftTarget), () => { riftBusy = false; });
-}
+  /* ---------- navigation ---------- */
+  var drawer = $('drawer'), backdrop = $('drawerBackdrop'), pageTitle = $('pageTitle');
+  var viewTitles = { dashboard:'Dashboard', transactions:'Transactions', sync:'Cloud Sync', io:'Import / Export', settings:'Settings' };
+  function openDrawer(){ drawer.classList.add('open'); backdrop.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); backdrop.classList.remove('open'); }
+  $('openDrawer').addEventListener('click', openDrawer);
+  $('closeDrawer').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
 
-/* ==============================================================
-   7️⃣  RIFT ANIMATION (pixel‑tear effect)
-   ============================================================== */
-const Rift = (function () {
-  const DURATION = 600;
-  const DARK = '#121212';
-  const GLOW = ['#ffffff', '#ffffff', '#cccccc', '#999999'];
-  let canvas = null, ctx = null, running = false, rafId = 0, safetyTimer = 0;
-  let W = 0, H = 0, cols = 0, rows = 0, cell = 12;
-  let rnd = null, rnd2 = null, rowNoise = null, cxArr = null, thinArr = null;
-  let phase1 = 0, phase2 = 0, startT = 0, swapped = false, onSwap = null, onDone = null;
-
-  function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
-  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-
-  function ensureCanvas() {
-    if (canvas) return;
-    canvas = document.createElement('canvas');
-    canvas.id = 'riftCanvas';
-    canvas.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(canvas);
-    ctx = canvas.getContext('2d');
-  }
-
-  function setup() {
-    canvas.style.display = 'block';
-    W = canvas.clientWidth || window.innerWidth;
-    H = canvas.clientHeight || window.innerHeight;
-    canvas.width = W;
-    canvas.height = H;
-    cell = Math.max(10, Math.min(18, Math.round(W / 30)));
-    cols = Math.ceil(W / cell);
-    rows = Math.ceil(H / cell);
-    const n = cols * rows, i;
-    rnd = new Float32Array(n);
-    rnd2 = new Float32Array(n);
-    for (i = 0; i < n; i++) { rnd[i] = Math.random(); rnd2[i] = Math.random(); }
-    rowNoise = new Float32Array(rows);
-    cxArr = new Int16Array(rows);
-    thinArr = new Float32Array(rows);
-    for (i = 0; i < rows; i++) rowNoise[i] = Math.random();
-    phase1 = Math.random() * 6.283;
-    phase2 = Math.random() * 6.283;
-  }
-
-  function draw(t) {
-    const halfCols = cols / 2;
-    const ampCells = Math.max(2, cols * 0.07);
-    const maxHW = halfCols + ampCells + 7;
-
-    let g, nm, dustP, edgeA, fl, mid, sigma, r, cx, inner, kStart, kEnd, x, y, hw, thin, cx, inner, kStart, kEnd;
-
-    // ---- edges & dust -------------------------------------------------
-    const edges = [], dust = [];
-    for (let r = 0; r < rows; r++) {
-      const y = r * cell;
-      const thin = 2.0 + 1.6 * (0.5 + 0.5 * Math.sin(r * 0.33 + phase2)) + rowNoise[r] * 0.6;
-      const hw = thin + (maxHW - thin) * g;
-      const cx = Math.round(halfCols + ampCells * (0.65 * Math.sin(r * 0.11 + phase1 + t * 2.2) +
-                                            0.35 * Math.sin(r * 0.27 + phase2 - t * 1.5)));
-      cxArr[r] = cx; thinArr[r] = thin;
-
-      const inner = Math.floor(hw - nm - 2);
-      if (inner >= 0) {
-        const x0 = Math.max(0, (cx - inner) * cell);
-        const x1 = Math.min(W, (cx + inner + 1) * cell);
-        if (x1 > x0) ctx.clearRect(x0, y, x1 - x0, cell);
-      }
-
-      kStart = inner < 0 ? 0 : inner + 1;
-      kEnd = Math.ceil(hw + nm + 4);
-      for (let k = kStart; k <= kEnd; k++) {
-        for (let s = (k === 0 ? 1 : 2); s < 2; s++) {
-          const col = cx + (s ? k : -k);
-          if (col < 0 || col >= cols) continue;
-          const i = r * cols + col;
-          const d = k - (hw + (rnd[i] - 0.5) * 2 * nm);
-          x = col * cell;
-          if (d < 0) {
-            ctx.clearRect(x, y, cell, cell);
-            if (d > -1.25) edges.push(x, y, i);
-          } else if (d < 4 && rnd2[i] < dustP) {
-            dust.push(x, y, i);
+  /* ---------- rift ---------- */
+  var Rift = (function(){
+    var DURATION = 600;
+    var DARK = '#121212';
+    var GLOW = ['#ffffff','#ffffff','#cccccc','#999999'];
+    var canvas=null, ctx=null, running=false, rafId=0, safetyTimer=0;
+    var W=0,H=0,cols=0,rows=0,cell=12;
+    var rnd=null,rnd2=null,rowNoise=null,cxArr=null,thinArr=null;
+    var phase1=0,phase2=0,startT=0,swapped=false,onSwap=null,onDone=null;
+    function clamp01(x){ return x<0?0:(x>1?1:x); }
+    function easeInOut(t){ return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
+    function easeOut(t){ return 1-Math.pow(1-t,3); }
+    function ensureCanvas(){ if(canvas) return; canvas=document.createElement('canvas'); canvas.id='riftCanvas'; canvas.setAttribute('aria-hidden','true'); document.body.appendChild(canvas); ctx=canvas.getContext('2d'); }
+    function setup(){
+      canvas.style.display='block';
+      W=canvas.clientWidth||window.innerWidth; H=canvas.clientHeight||window.innerHeight;
+      canvas.width=W; canvas.height=H;
+      cell=Math.max(10,Math.min(18,Math.round(W/30)));
+      cols=Math.ceil(W/cell); rows=Math.ceil(H/cell);
+      var n=cols*rows,i;
+      rnd=new Float32Array(n); rnd2=new Float32Array(n);
+      for(i=0;i<n;i++){ rnd[i]=Math.random(); rnd2[i]=Math.random(); }
+      rowNoise=new Float32Array(rows); cxArr=new Int16Array(rows); thinArr=new Float32Array(rows);
+      for(i=0;i<rows;i++) rowNoise[i]=Math.random();
+      phase1=Math.random()*6.283; phase2=Math.random()*6.283;
+    }
+    function draw(t){
+      var halfCols=cols/2, ampCells=Math.max(2,cols*0.07), maxHW=halfCols+ampCells+7;
+      var g; if(t<0.40) g=1-easeInOut(t/0.40); else if(t<0.55) g=0; else g=easeOut((t-0.55)/0.45);
+      var nm=0.6+1.5*Math.sin(Math.PI*g);
+      var dustP=0.24*(1-clamp01((t-0.62)/0.38));
+      var edgeA=1-clamp01((g-0.8)/0.2);
+      ctx.clearRect(0,0,W,H); ctx.fillStyle=DARK; ctx.fillRect(0,0,W,H);
+      var edges=[],dust=[]; var r,k,s,i,col,d,x,y,hw,thin,cx,inner,kStart,kEnd;
+      for(r=0;r<rows;r++){
+        y=r*cell;
+        thin=2.0+1.6*(0.5+0.5*Math.sin(r*0.33+phase2))+rowNoise[r]*0.6;
+        hw=thin+(maxHW-thin)*g;
+        cx=Math.round(halfCols+ampCells*(0.65*Math.sin(r*0.11+phase1+t*2.2)+0.35*Math.sin(r*0.27+phase2-t*1.5)));
+        cxArr[r]=cx; thinArr[r]=thin;
+        inner=Math.floor(hw-nm-2);
+        if(inner>=0){ var x0=Math.max(0,(cx-inner)*cell), x1=Math.min(W,(cx+inner+1)*cell); if(x1>x0) ctx.clearRect(x0,y,x1-x0,cell); }
+        kStart=inner<0?0:inner+1; kEnd=Math.ceil(hw+nm+4);
+        for(k=kStart;k<=kEnd;k++){
+          for(s=(k===0?1:0);s<2;s++){
+            col=cx+(s?k:-k); if(col<0||col>=cols) continue;
+            i=r*cols+col; d=k-(hw+(rnd[i]-0.5)*2*nm); x=col*cell;
+            if(d<0){ ctx.clearRect(x,y,cell,cell); if(d>-1.25) edges.push(x,y,i); }
+            else if(d<4 && rnd2[i]<dustP) dust.push(x,y,i);
           }
         }
       }
-
-      // ---- dust -------------------------------------------------------
-      for (let i = 0; i < dust.length; i += 3) {
-        ctx.fillStyle = `rgba(153,153,153,${(0.12 + 0.3 * rnd[dust[i + 2]]).toFixed(2)})`;
-        ctx.fillRect(dust[i] + 1, dust[i + 1] + 1, cell - 2, cell - 2);
+      for(i=0;i<dust.length;i+=3){ ctx.fillStyle='rgba(153,153,153,'+(0.12+0.3*rnd[dust[i+2]]).toFixed(2)+')'; ctx.fillRect(dust[i]+1,dust[i+1]+1,cell-2,cell-2); }
+      if(edgeA>0.02){
+        ctx.globalAlpha=edgeA; ctx.fillStyle='rgba(255,255,255,0.16)';
+        for(i=0;i<edges.length;i+=3) ctx.fillRect(edges[i]-cell*0.7,edges[i+1]-cell*0.7,cell*2.4,cell*2.4);
+        for(i=0;i<edges.length;i+=3){ var ri=rnd2[edges[i+2]]; ctx.fillStyle=((ri+t*7)%1<0.16)?'#ffffff':GLOW[Math.floor(ri*GLOW.length)%GLOW.length]; ctx.fillRect(edges[i]+1,edges[i+1]+1,cell-2,cell-2); }
+        ctx.globalAlpha=1;
       }
-
-      // ---- edge glow -------------------------------------------------
-      if (edgeA > 0.02) {
-        ctx.globalAlpha = edgeA;
-        ctx.fillStyle = 'rgba(255,255,255,0.16)';
-        for (let i = 0; i < edges.length; i += 3) {
-          ctx.fillRect(edges[i] - cell * 0.7, edges[i + 1] - cell * 0.7, cell * 2.4, cell * 2.4);
-        }
-        for (let i = 0; i < edges.length; i += 3) {
-          const ri = rnd2[edges[i + 2]];
-          ctx.fillStyle = ((ri + t * 7) % 1 < 0.16) ? '#ffffff' : GLOW[Math.floor(ri * GLOW.length) % GLOW.length];
-          ctx.fillRect(edges[i] + 1, edges[i + 1] + 1, cell - 2, cell - 2);
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      // ---- flare (core) ---------------------------------------------
-      const fl = Math.sin(Math.PI * clamp01((t - 0.36) / 0.30));
-      if (fl > 0.02) {
-        fl = Math.pow(fl, 1.4);
-        const mid = rows * 0.5 + Math.sin(phase1) * rows * 0.1;
-        const sigma = rows * (0.10 + 0.22 * fl);
-        for (let r = 0; r < rows; r++) {
-          const ir = fl * Math.exp(-Math.pow((r - mid) / sigma, 2));
-          if (ir < 0.04) continue;
-          const span = Math.ceil(thinArr[r] * 0.7 + 2 * fl);
-          for (let dc = -span; dc <= span; dc++) {
-            const col = cxArr[r] + dc;
-            if (col < 0 || col >= cols) continue;
-            const i = r * cols + col;
-            if (rnd[i] > ir + 0.25) continue;
-            const a = clamp01(ir * (1.15 - Math.abs(dc) / (span + 1)));
-            if (a < 0.05) continue;
-            ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
-            ctx.fillRect(col * cell + 1, r * cell + 1, cell - 2, cell - 2);
-          }
-        }
+      var fl=Math.sin(Math.PI*clamp01((t-0.36)/0.30));
+      if(fl>0.02){
+        fl=Math.pow(fl,1.4); var mid=rows*0.5+Math.sin(phase1)*rows*0.1; var sigma=rows*(0.10+0.22*fl);
+        for(r=0;r<rows;r++){ var ir=fl*Math.exp(-Math.pow((r-mid)/sigma,2)); if(ir<0.04) continue; var span=Math.ceil(thinArr[r]*0.7+2*fl); for(var dc=-span;dc<=span;dc++){ col=cxArr[r]+dc; if(col<0||col>=cols) continue; i=r*cols+col; if(rnd[i]>ir+0.25) continue; var a=clamp01(ir*(1.15-Math.abs(dc)/(span+1))); if(a<0.05) continue; ctx.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')'; ctx.fillRect(col*cell+1,r*cell+1,cell-2,cell-2); } }
       }
     }
-
-    function frame(now) {
-      if (!running) return;
-      const t = clamp01((now - startT) / DURATION);
-      if (!swapped && t >= 0.48) { swapped = true; if (onSwap) onSwap(); }
-      draw(t);
-      if (t >= 1) { finish(); return; }
-      rafId = requestAnimationFrame(frame);
-    }
-
-    function finish() {
-      if (!running) return;
-      running = false;
-      cancelAnimationFrame(rafId);
-      clearTimeout(safetyTimer);
-      if (!swapped) { swapped = true; if (onSwap) onSwap(); }
-      canvas.style.display = 'none';
-      const cb = onDone; onSwap = null; onDone = null;
-      if (cb) cb();
-    }
-
-    function play(swapCb, doneCb) {
-      ensureCanvas();
-      setup();
-      running = true;
-      swapped = false;
-      onSwap = swapCb;
-      onDone = doneCb;
-      startT = performance.now();
-      safetyTimer = setTimeout(finish, DURATION + 600);
-      rafId = requestAnimationFrame(frame);
-    }
-
-    return { play };
+    function frame(now){ if(!running) return; var t=clamp01((now-startT)/DURATION); if(!swapped && t>=0.48){ swapped=true; if(onSwap) onSwap(); } draw(t); if(t>=1){ finish(); return; } rafId=requestAnimationFrame(frame); }
+    function finish(){ if(!running) return; running=false; cancelAnimationFrame(rafId); clearTimeout(safetyTimer); if(!swapped){ swapped=true; if(onSwap) onSwap(); } canvas.style.display='none'; var cb=onDone; onSwap=null; onDone=null; if(cb) cb(); }
+    function play(swapCb,doneCb){ ensureCanvas(); setup(); running=true; swapped=false; onSwap=swapCb; onDone=doneCb; startT=performance.now(); safetyTimer=setTimeout(finish,DURATION+600); rafId=requestAnimationFrame(frame); }
+    return { play: play };
   })();
 
-/* ==============================================================
-   8️⃣  MAIN APP LOGIC
-   ============================================================== */
-document.addEventListener('DOMContentLoaded', () => {
-  /* ---------- UI elements ---------- */
-  const drawer = $('drawer'), backdrop = $('drawerBackdrop'), pageTitle = $('pageTitle');
-  const viewTitles = { dashboard: 'Dashboard', transactions: 'Transactions', sync: 'Cloud Sync', io: 'Import / Export', settings: 'Settings' };
-  const dayEl = $('day'); const txDayEl = $('txDay'); const filterSeg = $('filterSeg'); const customRange = $('customRange');
-  const startDateEl = $('startDate'); const endDateEl = $('endDate');
-  const fillIn = $('fillIn'); const fillOut = $('fillOut'); const numIn = $('numIn'); const numOut = $('numOut');
-  const netEl = $('net'); const fillIn2 = $('fillIn2'); const numIn2 = $('numIn2'); const netEl2 = $('net2');
-  const addBtn = $('addBtn'); const addHint = $('addHint'); const listEl = $('list'); const recentListEl = $('recentList');
-  const curInput = $('cur'); const curSym = $('curSym');
-  const typeSeg = $('typeSeg'); const methodSelect = $('methodSelect'); const fromSelect = $('fromSelect');
-  const toSelect = $('toSelect'); const standardMethod = $('standardMethod'); const transferMethod = $('transferMethod');
-  const syncHint = $('syncHint'); const headerStatus = $('headerStatus'); const txCountEl = $('txCount');
-  const refreshBtn = $('refreshBtn');
-  const pdfRangeSeg = $('pdfRangeSeg'); const pdfAnchorWrap = $('pdfAnchorWrap');
-  const pdfAnchorDate = $('pdfAnchorDate'); const pdfStartDate = $('pdfStartDate'); const pdfEndDate = $('pdfEndDate');
-  const pdfModalBackdrop = $('pdfModalBackdrop'); const pdfPrintRoot = $('pdfPrintRoot');
-  const txSearch = $('txSearch'); const toast = $('toast'); const toastMsg = $('toastMsg'); const toastUndo = $('toastUndo');
+  var riftBusy=false, riftTarget=null;
+  function setNavState(viewName){ document.querySelectorAll('.nav-item').forEach(function(btn){ btn.classList.toggle('active', btn.dataset.view===viewName); }); pageTitle.textContent = viewTitles[viewName]||'Pocket Ledger'; }
+  function applyViewInstant(viewName){ var target=$('view-'+viewName); if(!target) return; setNavState(viewName); document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('leaving','rift-in'); if(v!==target) v.classList.remove('active'); }); target.classList.add('rift-in','active'); render(); }
+  function switchViewFade(viewName){
+    var currentActive=document.querySelector('.view.active'); var target=$('view-'+viewName); if(!target) return;
+    document.querySelectorAll('.nav-item').forEach(function(btn){ btn.classList.toggle('active', btn.dataset.view===viewName); });
+    pageTitle.textContent = viewTitles[viewName]||'Pocket Ledger'; closeDrawer();
+    if(viewSwitchTimer){ clearTimeout(viewSwitchTimer); viewSwitchTimer=null; }
+    document.querySelectorAll('.view').forEach(function(v){ if(v!==currentActive && v!==target) v.classList.remove('active','leaving'); });
+    if(currentActive && currentActive!==target){
+      currentActive.classList.add('leaving'); currentActive.classList.remove('active');
+      viewSwitchTimer=setTimeout(function(){ currentActive.classList.remove('leaving'); target.classList.remove('leaving'); target.classList.add('active'); render(); viewSwitchTimer=null; }, 130);
+    } else { target.classList.remove('leaving'); target.classList.add('active'); render(); }
+  }
+  function switchView(viewName){
+    var target=$('view-'+viewName); if(!target) return;
+    if(riftBusy){ riftTarget=viewName; closeDrawer(); return; }
+    var currentActive=document.querySelector('.view.active');
+    if(!currentActive || currentActive===target || prefersReducedMotion() || !riftEnabled()){ switchViewFade(viewName); return; }
+    if(viewSwitchTimer){ clearTimeout(viewSwitchTimer); viewSwitchTimer=null; }
+    closeDrawer(); riftBusy=true; riftTarget=viewName;
+    Rift.play(function(){ applyViewInstant(riftTarget); }, function(){ riftBusy=false; });
+  }
+  document.querySelectorAll('.nav-item').forEach(function(btn){ btn.addEventListener('click', function(){ switchView(btn.dataset.view); }); });
+  $('viewAllLink').addEventListener('click', function(){ switchView('transactions'); });
 
-  /* ---------- UI helpers ---------- */
-  function updateMainWordCounter() {
-    const enforced = enforceWordLimit(n
+  /* ---------- ranges ---------- */
+  function evaluateRange(rangeMode, anchorDateStr, customStartStr, customEndStr){
+    if(rangeMode==='all') return { label:'All Time', start:null, end:null };
+    if(rangeMode==='custom'){ var sStr=customStartStr||todayStr(); var eStr=customEndStr||sStr; return { label:'Custom ('+sStr+' to '+eStr+')', start:sStr, end:eStr }; }
+    var baseStr=anchorDateStr||todayStr(); var parts=baseStr.split('-').map(Number);
+    var now=new Date(parts[0],(parts[1]||1)-1,parts[2]||1); if(isNaN(now.getTime())) now=new Date();
+    var start=new Date(now), end=new Date(now);
+    if(rangeMode==='day') return { label:'Day ('+toDateStr(start)+')', start:toDateStr(start), end:toDateStr(end) };
+    if(rangeMode==='week'){ start.setDate(now.getDate()-now.getDay()); end.setDate(start.getDate()+6); return { label:'Week ('+toDateStr(start)+' to '+toDateStr(end)+')', start:toDateStr(start), end:toDateStr(end) }; }
+    if(rangeMode==='month'){ start.setDate(1); end.setMonth(now.getMonth()+1,0); return { label:'Month ('+toDateStr(start)+' to '+toDateStr(end)+')', start:toDateStr(start), end:toDateStr(end) }; }
+    if(rangeMode==='year'){ start.setMonth(0,1); end.setMonth(11,31); return { label:'Year ('+start.getFullYear()+')', start:toDateStr(start), end:toDateStr(end) }; }
+    return { label:'Filtered', start:null, end:null };
+  }
+  function filterTxsByRange(rangeMode, anchorDateStr, customStartStr, customEndStr){
+    var sorted = state.txs.slice().sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+    if(rangeMode==='all') return sorted;
+    var meta=evaluateRange(rangeMode, anchorDateStr, customStartStr, customEndStr);
+    if(!meta.start || !meta.end) return sorted;
+    var sStr=meta.start, eStr=meta.end;
+    if(sStr>eStr){ var tmp=sStr; sStr=eStr; eStr=tmp; }
+    return sorted.filter(function(t){ return t.date>=sStr && t.date<=eStr; });
+  }
+  function getFilteredTxs(){
+    var base = filterTxsByRange(scope, txDayEl.value, startDateEl.value, endDateEl.value);
+    if(!searchQuery) return base;
+    var q = searchQuery.toLowerCase();
+    return base.filter(function(t){
+      var desc = (t.note||'').toLowerCase();
+      var method = (t.method||'').toLowerCase();
+      var toMethod = (t.toMethod||'').toLowerCase();
+      var amt = (t.cents/100).toFixed(2);
+      return desc.indexOf(q)!==-1 || method.indexOf(q)!==-1 || toMethod.indexOf(q)!==-1 || amt.indexOf(q)!==-1 || t.date.indexOf(q)!==-1;
+    });
+  }
+
+  function balances(){
+    var b={account:0,savings:0,cash:0,coins:0};
+    for(var i=0;i<state.txs.length;i++){
+      var t=state.txs[i];
+      if(t.type==='transfer'){ if(t.method in b) b[t.method]-=t.cents; if(t.toMethod in b) b[t.toMethod]+=t.cents; }
+      else if(t.method in b){ b[t.method]+=(t.type==='in'?1:-1)*t.cents; }
+    }
+    return b;
+  }
+
+  function buildTxHtml(items){
+    var html='';
+    for(var i=0;i<items.length;i++){
+      var t=items[i]; var isIn=t.type==='in', isOut=t.type==='out';
+      var cls=isIn?'in':(isOut?'out':'transfer');
+      var sign=isIn?'+':(isOut?'−':'⇄');
+      var titleLabel=isIn?'Inflow':(isOut?'Outflow':'Transfer');
+      var meta=''; var safeMethod=t.method||'account';
+      if(t.type==='transfer'){ var safeTo=t.toMethod||'savings'; meta=cap(safeMethod)+' → '+cap(safeTo); } else meta=cap(safeMethod);
+      var timeStr = t.timeHms ? (t.timeHms+(t.tz?(' '+t.tz):'')) : formatTimeHmsTz(t.ts,t.tz);
+      var metaFull = meta+' · '+t.date+(timeStr?(' · '+timeStr):'');
+      var isOpen=!!openDetails[t.id], isEditing=!!editingIds[t.id];
+      var desc=(t.note||'').trim(); var editWc=countWords(desc);
+      html += '<div class="tx" data-tx-id="'+esc(t.id)+'">' +
+        '<div class="tx-top">' +
+          '<span class="dot '+cls+'"></span>' +
+          '<div class="txmain"><div class="txnote">'+titleLabel+'</div><div class="txmeta">'+esc(metaFull)+'</div></div>' +
+          '<div class="txright">' +
+            '<span class="txamt '+cls+'">'+sign+fmt(t.cents)+'</span>' +
+            '<button type="button" class="details-btn'+(isOpen?' open':'')+'" data-id="'+esc(t.id)+'" aria-expanded="'+(isOpen?'true':'false')+'"><span>Details</span><span class="chev">▾</span></button>' +
+          '</div>' +
+          '<button type="button" class="del" data-id="'+esc(t.id)+'" aria-label="Delete">×</button>' +
+        '</div>' +
+        '<div class="tx-drawer'+(isOpen?' open':'')+'"><div class="tx-drawer-inner">';
+      if(isEditing){
+        html += '<textarea class="tx-edit-area" data-id="'+esc(t.id)+'" rows="3" placeholder="Enter description (up to 1,000 words)…">'+esc(t.note||'')+'</textarea>' +
+          '<div class="tx-edit-footer">' +
+            '<span class="tx-edit-count">'+editWc.toLocaleString()+' / 1,000 words</span>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" class="tx-mini-btn cancel-edit-btn" data-id="'+esc(t.id)+'">Cancel</button>' +
+              '<button type="button" class="tx-mini-btn save save-edit-btn" data-id="'+esc(t.id)+'">Save</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        html += '<div class="tx-desc-view">'+(desc?esc(desc):'<span class="tx-desc-empty">No description added.</span>')+'</div>' +
+          '<div class="tx-drawer-actions"><button type="button" class="tx-mini-btn edit-desc-btn" data-id="'+esc(t.id)+'">Edit Description</button></div>';
+      }
+      html += '</div></div></div>';
+    }
+    return html;
+  }
+
+  function haptic(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms||10); }catch(e){} }
+
+  function render(){
+    var b=balances(); var total=b.account+b.savings+b.cash+b.coins;
+    totalEl.textContent=fmt(total); totalEl.classList.toggle('neg',total<0);
+    [[bAcc,b.account],[bSav,b.savings],[bCash,b.cash],[bCoins,b.coins]].forEach(function(pair){ pair[0].textContent=fmt(pair[1]); pair[0].classList.toggle('neg',pair[1]<0); });
+    var sortedAll=state.txs.slice().sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+    if(!sortedAll.length) recentListEl.innerHTML='<div class="empty">No transactions yet.</div>';
+    else recentListEl.innerHTML=buildTxHtml(sortedAll.slice(0,5));
+    var filtered=getFilteredTxs();
+    var sIn=0,sOut=0;
+    for(var i=0;i<filtered.length;i++){ var t=filtered[i]; if(t.type==='in') sIn+=t.cents; else if(t.type==='out') sOut+=t.cents; }
+    var max=Math.max(sIn,sOut,1);
+    fillIn.style.width=(sIn/max*100)+'%'; fillOut.style.width=(sOut/max*100)+'%';
+    numIn.textContent=fmt(sIn); numOut.textContent=fmt(sOut);
+    var net=sIn-sOut; netEl.textContent=(net>0?'+':'')+fmt(net); netEl.classList.toggle('neg',net<0);
+    txCountEl.textContent=filtered.length+(filtered.length===1?' item':' items');
+    if(!filtered.length) listEl.innerHTML='<div class="empty">No transactions for this period.</div>';
+    else listEl.innerHTML=buildTxHtml(filtered);
+    curSym.textContent=state.cur;
+    if(curType==='in'){ addBtn.textContent='ADD INFLOW (+)'; addBtn.setAttribute('data-current','in'); addHint.textContent='Adds inflow to selected account'; }
+    else if(curType==='out'){ addBtn.textContent='ADD OUTFLOW (-)'; addBtn.setAttribute('data-current','out'); addHint.textContent='Subtracts outflow from selected account'; }
+    else { addBtn.textContent='TRANSFER FUNDS'; addBtn.setAttribute('data-current','transfer'); addHint.textContent='Moves money between accounts'; }
+    standardMethod.style.display=curType==='transfer'?'none':'block';
+    transferMethod.style.display=curType==='transfer'?'block':'none';
+  }
+
+  typeSeg.addEventListener('click', function(e){ var btn=e.target.closest('button[data-type]'); if(!btn) return; curType=btn.dataset.type; Array.prototype.forEach.call(typeSeg.children, function(b){ b.classList.toggle('active', b===btn); }); render(); });
+  filterSeg.addEventListener('click', function(e){ var btn=e.target.closest('button[data-scope]'); if(!btn) return; scope=btn.dataset.scope; Array.prototype.forEach.call(filterSeg.children, function(b){ b.classList.toggle('active', b===btn); }); customRange.classList.toggle('show', scope==='custom'); render(); });
+  startDateEl.addEventListener('change', render); endDateEl.addEventListener('change', render);
+  txSearch.addEventListener('input', function(){ searchQuery=txSearch.value.trim(); render(); });
+
+  addBtn.addEventListener('click', function(){
+    var cents=parseAmt(amountEl.value); if(cents===null){ amountEl.focus(); return; }
+    if(curType==='out'){ var b=balances(); if(b[methodSelect.value]<cents){ if(!confirm("Warning: this outflow makes your "+methodSelect.value+" balance negative.\n\nContinue?")) return; } }
+    if(curType==='transfer'){ var b2=balances(); if(fromSelect.value===toSelect.value){ alert("Cannot transfer to the same location."); return; } if(b2[fromSelect.value]<cents){ if(!confirm("Warning: not enough in "+fromSelect.value+". It will go negative.\n\nContinue?")) return; } }
+    var nowObj=new Date(); var hh=String(nowObj.getHours()).padStart(2,'0'); var mm=String(nowObj.getMinutes()).padStart(2,'0'); var ss=String(nowObj.getSeconds()).padStart(2,'0'); var tzAbbr=getTimeZoneAbbr(nowObj); var cleanDesc=enforceWordLimit(noteEl.value,MAX_WORDS).trim();
+    var newTx={ id:Date.now().toString(36)+Math.random().toString(36).slice(2,7), type:curType, cents:cents, note:cleanDesc, date:dayEl.value||todayStr(), timeHms:hh+':'+mm+':'+ss, tz:tzAbbr, ts:nowObj.getTime() };
+    if(curType==='transfer'){ newTx.method=fromSelect.value; newTx.toMethod=toSelect.value; } else newTx.method=methodSelect.value;
+    state.txs.push(newTx); save(); amountEl.value=''; noteEl.value=''; updateMainWordCounter(); render(); amountEl.focus(); haptic(15);
+  });
+
+  /* ---------- tx interactions ---------- */
+  function handleTxContainerClick(e){
+    var detailsBtn=e.target.closest('.details-btn');
+    if(detailsBtn){ var dId=detailsBtn.dataset.id; if(openDetails[dId]){ delete openDetails[dId]; delete editingIds[dId]; } else openDetails[dId]=true; render(); return; }
+    var editBtn=e.target.closest('.edit-desc-btn');
+    if(editBtn){ var eId=editBtn.dataset.id; openDetails[eId]=true; editingIds[eId]=true; render(); var card=e.currentTarget.querySelector('.tx[data-tx-id="'+eId+'"] .tx-edit-area'); if(card){ card.focus(); card.setSelectionRange(card.value.length,card.value.length); } return; }
+    var cancelBtn=e.target.closest('.cancel-edit-btn');
+    if(cancelBtn){ delete editingIds[cancelBtn.dataset.id]; render(); return; }
+    var saveBtn=e.target.closest('.save-edit-btn');
+    if(saveBtn){ var sId=saveBtn.dataset.id; var cardEl=saveBtn.closest('.tx'); var textarea=cardEl?cardEl.querySelector('.tx-edit-area'):null; var updatedText=textarea?enforceWordLimit(textarea.value,MAX_WORDS).trim():''; for(var i=0;i<state.txs.length;i++) if(state.txs[i].id===sId){ state.txs[i].note=updatedText; break; } delete editingIds[sId]; openDetails[sId]=true; save(); render(); return; }
+    var delBtn=e.target.closest('.del');
+    if(delBtn){ var delId=delBtn.dataset.id; var tx=state.txs.find(function(t){ return t.id===delId; }); if(!tx) return; if(!confirm('Delete this transaction?')) return;
+      state.txs=state.txs.filter(function(t){ return t.id!==delId; }); delete openDetails[delId]; delete editingIds[delId];
+      undoneTx=tx; showToast('Transaction deleted', true);
+      if(undoTimer) clearTimeout(undoTimer);
+      undoTimer=setTimeout(function(){ undoneTx=null; save(); render(); hideToast(); }, 5000);
+      render(); haptic(20);
+      return;
+    }
+  }
+  function handleTxContainerInput(e){ var textarea=e.target.closest('.tx-edit-area'); if(!textarea) return; var enforced=enforceWordLimit(textarea.value,MAX_WORDS); if(enforced!==textarea.value) textarea.value=enforced; var wc=countWords(textarea.value); var counterEl=textarea.parentElement.querySelector('.tx-edit-count'); if(counterEl){ counterEl.textContent=wc.toLocaleString()+' / 1,000 words'; counterEl.style.color=wc>=MAX_WORDS?'#ff7b7b':(wc>=850?'#e0b458':''); } }
+  listEl.addEventListener('click', handleTxContainerClick); recentListEl.addEventListener('click', handleTxContainerClick);
+  listEl.addEventListener('input', handleTxContainerInput); recentListEl.addEventListener('input', handleTxContainerInput);
+
+  /* ---------- toast ---------- */
+  function showToast(msg, showUndo){ toastMsg.textContent=msg; toast.classList.toggle('show',true); toastUndo.style.display=showUndo?'inline-block':'none'; }
+  function hideToast(){ toast.classList.remove('show'); }
+  toastUndo.addEventListener('click', function(){ if(undoTimer){ clearTimeout(undoTimer); undoTimer=null; } if(undoneTx){ state.txs.push(undoneTx); undoneTx=null; save(); render(); } hideToast(); haptic(10); });
+
+  /* ---------- date nav ---------- */
+  function shiftDateInput(el,n){ var p=el.value.split('-').map(Number); var dt=new Date(p[0],p[1]-1,p[2]+n); el.value=toDateStr(dt); }
+  dayEl.addEventListener('change', function(){ if(!dayEl.value) dayEl.value=todayStr(); });
+  $('prev').addEventListener('click', function(){ shiftDateInput(dayEl,-1); });
+  $('next').addEventListener('click', function(){ shiftDateInput(dayEl,1); });
+  txDayEl.addEventListener('change', function(){ if(!txDayEl.value) txDayEl.value=todayStr(); render(); });
+  $('txPrev').addEventListener('click', function(){ shiftDateInput(txDayEl,-1); render(); });
+  $('txNext').addEventListener('click', function(){ shiftDateInput(txDayEl,1); render(); });
+
+  curInput.addEventListener('change', function(){ state.cur=curInput.value.trim()||'$'; curInput.value=state.cur; save(); render(); });
+
+  /* ---------- pdf ---------- */
+  function updatePdfRangeUI(){ Array.prototype.forEach.call(pdfRangeSeg.children, function(btn){ btn.classList.toggle('active', btn.dataset.range===pdfScope); }); pdfCustomWrap.style.display=pdfScope==='custom'?'flex':'none'; pdfAnchorWrap.style.display=(pdfScope==='all'||pdfScope==='custom')?'none':'flex'; }
+  pdfRangeSeg.addEventListener('click', function(e){ var btn=e.target.closest('button[data-range]'); if(!btn) return; pdfScope=btn.dataset.range; updatePdfRangeUI(); });
+
+  function buildPdfStatementHtml(filtered, periodMeta){
+    var sIn=0,sOut=0;
+    for(var i=0;i<filtered.length;i++){ var item=filtered[i]; if(item.type==='in') sIn+=item.cents; else if(item.type==='out') sOut+=item.cents; }
+    var net=sIn-sOut; var acctBal=balances(); var totalPocket=acctBal.account+acctBal.savings+acctBal.cash+acctBal.coins;
+    var nowGen=new Date(); var generatedOn=nowGen.toLocaleString()+' ('+getTimeZoneAbbr(nowGen)+')';
+    var rowsHtml='';
+    for(var j=0;j<filtered.length;j++){
+      var t=filtered[j]; var isIn=t.type==='in', isOut=t.type==='out';
+      var typeText=isIn?'Inflow':(isOut?'Outflow':'Transfer');
+      var typeCls=isIn?'pdf-type-in':(isOut?'pdf-type-out':'pdf-type-transfer');
+      var sign=isIn?'+':(isOut?'−':'⇄');
+      var safeMethod=cap(t.method||'account');
+      var acctCol=t.type==='transfer'?(safeMethod+' → '+cap(t.toMethod||'savings')):safeMethod;
+      var timeStr=t.timeHms?(t.timeHms+(t.tz?(' '+t.tz):'')):formatTimeHmsTz(t.ts,t.tz);
+      var descText=(t.note||'').trim();
+      rowsHtml += '<tr>' +
+        '<td style="white-space:nowrap;"><div><strong>'+esc(t.date)+'</strong></div>'+(timeStr?'<div style="font-size:9.5px;color:#555555;">'+esc(timeStr)+'</div>':'')+'</td>' +
+        '<td><span class="pdf-type-pill '+typeCls+'">'+typeText+'</span></td>' +
+        '<td>'+esc(acctCol)+'</td>' +
+        '<td class="pdf-desc-cell">'+(descText?esc(descText):'<span style="color:#888888;">—</span>')+'</td>' +
+        '<td class="num-col" style="font-weight:700;">'+sign+fmt(t.cents)+'</td>' +
+      '</tr>';
+    }
+    var netFormatted=(net>0?'+':'')+fmt(net);
+    return '<div class="pdf-watermark">Pocket Ledger</div>' +
+      '<div class="pdf-doc">' +
+        '<div class="pdf-head">' +
+          '<div><div class="pdf-brand">Pocket Ledger</div><div class="pdf-sub">Official Transaction Statement</div></div>' +
+          '<div class="pdf-meta-right"><div><strong>Period:</strong> '+esc(periodMeta.label)+'</div><div><strong>Transactions:</strong> '+filtered.length+'</div><div><strong>Generated:</strong> '+esc(generatedOn)+'</div></div>' +
+        '</div>' +
+        '<div class="pdf-summary-grid">' +
+          '<div class="pdf-sum-card"><div class="pdf-sum-lbl">Total Inflow</div><div class="pdf-sum-val">+'+fmt(sIn)+'</div></div>' +
+          '<div class="pdf-sum-card"><div class="pdf-sum-lbl">Total Outflow</div><div class="pdf-sum-val">−'+fmt(sOut)+'</div></div>' +
+          '<div class="pdf-sum-card"><div class="pdf-sum-lbl">Period Total</div><div class="pdf-sum-val">'+netFormatted+'</div></div>' +
+          '<div class="pdf-sum-card"><div class="pdf-sum-lbl">Total in Pocket</div><div class="pdf-sum-val">'+fmt(totalPocket)+'</div></div>' +
+        '</div>' +
+        '<div class="pdf-acct-bar">' +
+          '<span><strong>Account:</strong> '+fmt(acctBal.account)+'</span>' +
+          '<span><strong>Savings:</strong> '+fmt(acctBal.savings)+'</span>' +
+          '<span><strong>Cash:</strong> '+fmt(acctBal.cash)+'</span>' +
+          '<span><strong>Coins:</strong> '+fmt(acctBal.coins)+'</span>' +
+        '</div>' +
+        '<table class="pdf-table"><thead><tr>' +
+          '<th style="width:18%;">Date &amp; Time</th><th style="width:12%;">Type</th><th style="width:17%;">Account</th><th style="width:37%;">Description</th><th class="num-col" style="width:16%;">Amount</th>' +
+        '</tr></thead><tbody>' + rowsHtml +
+          '<tr class="pdf-period-total-row"><td colspan="4">Total Amount for Selected Period ('+esc(periodMeta.label)+')</td><td class="num-col">'+netFormatted+'</td></tr>' +
+        '</tbody></table>' +
+        '<div class="pdf-foot"><span>Pocket Ledger — Personal Financial Record</span><span>Currency: '+esc(state.cur)+'</span></div>' +
+      '</div>';
+  }
+
+  function openPdfModal(htmlStr){
+    pdfPrintRoot.innerHTML = htmlStr;
+    pdfModalBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var scrollBox = $('pdfPreviewScroll');
+    if(scrollBox) scrollBox.scrollTop = 0;
+  }
+  function closePdfModal(){ pdfModalBackdrop.classList.remove('open'); document.body.style.overflow = ''; }
+
+  function triggerSafePrint(){
+    var prevTitle = document.title;
+    document.title = 'Pocket-Ledger-Statement-' + todayStr();
+    try{ window.print(); }
+    catch(err){ alert('Use Safari Share (↑) → Print, then Save to Files.'); }
+    setTimeout(function(){ document.title = prevTitle; }, 600);
+  }
+
+  $('exportBtnPdf').addEventListener('click', function(){
+    var meta = evaluateRange(pdfScope, pdfAnchorDate.value, pdfStartDate.value, pdfEndDate.value);
+    var filtered = filterTxsByRange(pdfScope, pdfAnchorDate.value, pdfStartDate.value, pdfEndDate.value);
+    if(!filtered.length){ alert("No transactions found for " + meta.label + "."); return; }
+    openPdfModal(buildPdfStatementHtml(filtered, meta));
+  });
+  $('pdfTriggerPrint').addEventListener('click', triggerSafePrint);
+  $('pdfCloseModal').addEventListener('click', closePdfModal);
+  pdfModalBackdrop.addEventListener('click', function(e){ if(e.target === pdfModalBackdrop) closePdfModal(); });
+
+  $('exportBtn').addEventListener('click', function(){ var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download='ledger-backup.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); });
+  $('importBtn').addEventListener('click', function(){ $('fileInput').click(); });
+  $('fileInput').addEventListener('change', function(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var data=JSON.parse(r.result); if(!data||!Array.isArray(data.txs)) throw new Error('bad'); if(confirm('Replace ALL current data with this backup?')){ state.txs=data.txs; state.cur=data.cur||'$'; curInput.value=state.cur; save(); render(); alert('Backup restored.'); } }catch(err){ alert('Invalid backup file.'); } }; r.readAsText(f); e.target.value=''; });
+
+  /* ---------- cloud sync ---------- */
+  function saveCredsToStorage(silent){ var tok=$('ghToken').value.trim(); var gid=$('ghGistId').value.trim(); if(!tok||!gid){ if(!silent) alert('Enter both Token and Gist ID.'); return null; } localStorage.setItem('ledger_token',tok); localStorage.setItem('ledger_gist',gid); return {tok:tok,gid:gid}; }
+  $('btnSaveCreds').addEventListener('click', function(){ if(saveCredsToStorage(false)) syncHint.textContent="Credentials saved locally! ✅"; });
+  $('autoSyncToggle').addEventListener('change', function(e){ var enabled=e.target.checked; if(enabled && !saveCredsToStorage(false)){ e.target.checked=false; return; } localStorage.setItem('ledger_autosync', enabled?'true':'false'); syncHint.textContent=enabled?"Auto-Sync enabled ✅":"Auto-Sync disabled"; if(enabled){ setPendingPush(true); syncNow(true); } });
+  function pushToCloud(isSilent){
+    var creds=saveCredsToStorage(isSilent); if(!creds) return Promise.resolve(false);
+    if(!navigator.onLine){ setPendingPush(true); headerStatus.textContent="Offline (Queued)"; if(!isSilent) syncHint.textContent="Offline — saved & queued."; return Promise.resolve(false); }
+    headerStatus.textContent="Syncing…"; if(!isSilent) syncHint.textContent="Uploading...";
+    var payload={files:{"ledger.json":{content:JSON.stringify(state,null,2)}}};
+    return fetch('https://api.github.com/gists/'+creds.gid+'?t='+Date.now(), { method:'PATCH', cache:'no-store', headers:{'Authorization':'token '+creds.tok,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'}, body:JSON.stringify(payload) })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); setPendingPush(false); headerStatus.textContent="Synced"; if(!isSilent) syncHint.textContent="Uploaded "+state.txs.length+" tx(s)! ✅"; return true; })
+      .catch(function(err){ setPendingPush(true); headerStatus.textContent="Offline / Pending"; if(!isSilent) syncHint.textContent="Upload failed ("+(err&&err.message?err.message:'network')+"). Queued. ❌"; return false; });
+  }
+  function pullFromCloud(isSilent){
+    var creds=saveCredsToStorage(isSilent); if(!creds) return Promise.resolve(false);
+    if(!navigator.onLine){ headerStatus.textContent=hasPendingPush?"Offline (Queued)":"Offline"; return Promise.resolve(false); }
+    headerStatus.textContent="Checking…"; if(!isSilent) syncHint.textContent="Loading...";
+    return fetch('https://api.github.com/gists/'+creds.gid+'?t='+Date.now(), { cache:'no-store', headers:{'Authorization':'token '+creds.tok,'Accept':'application/vnd.github.v3+json'} })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(data){
+        if(data.files && data.files['ledger.json']){
+          var remoteState=JSON.parse(data.files['ledger.json'].content);
+          if(remoteState && Array.isArray(remoteState.txs)){
+            if(isSilent){
+              var remoteUpdated=remoteState.updatedAt||0; var localUpdated=state.updatedAt||0;
+              var differs = remoteUpdated!==localUpdated || JSON.stringify(remoteState.txs)!==JSON.stringify(state.txs) || (remoteState.cur||'$')!==(state.cur||'$');
+              if(differs && (remoteUpdated>=localUpdated || state.txs.length===0)){
+                state.txs=remoteState.txs; state.cur=remoteState.cur||state.cur||'$'; state.updatedAt=remoteUpdated||Date.now();
+                try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} curInput.value=state.cur; render(); headerStatus.textContent="Synced"; return true;
+              }
+              headerStatus.textContent="Synced"; return false;
+            } else {
+              if(confirm("Overwrite local data ("+state.txs.length+" tx) with cloud data ("+remoteState.txs.length+" tx)?")){
+                state.txs=remoteState.txs; state.cur=remoteState.cur||state.cur||'$'; state.updatedAt=remoteState.updatedAt||Date.now();
+                try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} curInput.value=state.cur; setPendingPush(false); render(); headerStatus.textContent="Synced"; syncHint.textContent="Loaded "+state.txs.length+" tx(s)! ✅"; return true;
+              } else { headerStatus.textContent="Local"; syncHint.textContent="Cancelled."; return false; }
+            }
+          }
+        } else { headerStatus.textContent="Local"; if(!isSilent) syncHint.textContent="Could not find ledger.json in Gist."; }
+        return false;
+      })
+      .catch(function(err){ headerStatus.textContent=hasPendingPush?"Offline (Queued)":"Sync Error"; if(!isSilent) syncHint.textContent="Load failed ("+(err&&err.message?err.message:'network')+") ❌"; return false; });
+  }
+  function syncNow(isSilent){ if(syncInFlight) return syncInFlight; var creds=saveCredsToStorage(true); if(!creds){ headerStatus.textContent=navigator.onLine?"Local":"Offline"; return Promise.resolve(false); } if(!navigator.onLine){ headerStatus.textContent=hasPendingPush?"Offline (Queued)":"Offline"; return Promise.resolve(false); } var task=hasPendingPush?pushToCloud(isSilent):pullFromCloud(isSilent); syncInFlight=task.finally(function(){ syncInFlight=null; }); return syncInFlight; }
+  $('btnPush').addEventListener('click', function(){ pushToCloud(false); });
+  $('btnPull').addEventListener('click', function(){ pullFromCloud(false); });
+  refreshBtn.addEventListener('click', function(){ refreshBtn.classList.add('spinning'); render(); var finishRefresh=function(){ render(); setTimeout(function(){ refreshBtn.classList.remove('spinning'); },350); }; if(localStorage.getItem('ledger_autosync')==='true') syncNow(true).then(finishRefresh).catch(finishRefresh); else setTimeout(finishRefresh,350); });
+  function updateOnlineStatus(){ if(!navigator.onLine){ headerStatus.textContent=hasPendingPush?"Offline (Queued)":"Offline"; } else if(localStorage.getItem('ledger_autosync')==='true'){ syncNow(true).then(function(changed){ if(changed) render(); }); } else headerStatus.textContent="Local"; }
+  window.addEventListener('online', updateOnlineStatus); window.addEventListener('offline', updateOnlineStatus);
+
+  /* ---------- lock ---------- */
+  var lockBackdrop=$('lockBackdrop'), lockErrEl=$('lockErr'), pinBoxesEl=$('pinBoxes');
+  var pinInputs=Array.prototype.slice.call(document.querySelectorAll('#pinBoxes .pin-box'));
+  var faceIdToggle=$('faceIdToggle'), pinLockToggle=$('pinLockToggle'), newPinInput=$('newPinInput');
+  var securityHint=$('securityHint'), lockNowBtn=$('lockNowBtn'), unlockFaceIdBtn=$('unlockFaceIdBtn'), forgotPinBtn=$('forgotPinBtn');
+  var isLocked=false;
+  function bufToB64Url(buf){ var bytes=new Uint8Array(buf); var bin=''; for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function b64UrlToBuf(str){ var b64=str.replace(/-/g,'+').replace(/_/g,'/'); while(b64.length%4) b64+='='; var bin=atob(b64); var out=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i); return out.buffer; }
+  function randomChallenge(){ var arr=new Uint8Array(32); crypto.getRandomValues(arr); return arr; }
+  async function hashPin(pin, saltHex){ var salt=saltHex; if(!salt){ var bytes=new Uint8Array(16); crypto.getRandomValues(bytes); salt=Array.prototype.map.call(bytes, function(b){ return b.toString(16).padStart(2,'0'); }).join(''); } var enc=new TextEncoder(); var digest=await crypto.subtle.digest('SHA-256', enc.encode(salt+':'+pin)); var hex=Array.prototype.map.call(new Uint8Array(digest), function(b){ return b.toString(16).padStart(2,'0'); }).join(''); return salt+':'+hex; }
+  async function verifyPinInput(pin){ var stored=localStorage.getItem(PIN_HASH_KEY); if(!stored||stored.indexOf(':')===-1) return false; var parts=stored.split(':'); var candidate=await hashPin(pin,parts[0]); return candidate===stored; }
+  function clearPinBoxes(focusFirst){ pinInputs.forEach(function(inp){ inp.value=''; inp.classList.remove('filled'); }); if(focusFirst && pinInputs[0]) setTimeout(function(){ pinInputs[0].focus(); },60); }
+  function getEnteredPin(){ return pinInputs.map(function(inp){ return inp.value; }).join(''); }
+  function syncSecurityUi(){ var faceConfigured=isFaceIdConfigured(); var pinConfigured=isPinConfigured(); if(faceIdToggle) faceIdToggle.checked=faceConfigured; if(pinLockToggle) pinLockToggle.checked=pinConfigured; if(lockNowBtn) lockNowBtn.style.display=hasAnyLockConfigured()?'inline-flex':'none'; if(unlockFaceIdBtn) unlockFaceIdBtn.style.opacity=faceConfigured?'1':'0.45'; if(pinBoxesEl) pinBoxesEl.style.display=isPinConfigured()?'grid':'none'; if($('lockHeading')) $('lockHeading').textContent=isPinConfigured()?'Enter Passcode':'Face ID Locked'; }
+  function setLocked(locked, autoFocusPin){ if(locked && !hasAnyLockConfigured()) return; isLocked=!!locked; if(lockBackdrop) lockBackdrop.classList.toggle('open',isLocked); if(isLocked){ if(lockErrEl) lockErrEl.textContent=''; clearPinBoxes(!!autoFocusPin && isPinConfigured()); } }
+  window.__openPocketLock = function(autoFocusPin){ setLocked(true, autoFocusPin); };
+  function unlockWithTear(){ if(prefersReducedMotion()||typeof Rift==='undefined'||!riftEnabled()){ setLocked(false,false); return; } Rift.play(function(){ setLocked(false,false); }, function(){}); }
+  function lockWithTear(autoFocusPin){ if(prefersReducedMotion()||typeof Rift==='undefined'||!riftEnabled()){ setLocked(true,!!autoFocusPin); return; } Rift.play(function(){ setLocked(true,!!autoFocusPin); }, function(){}); }
+
+  async function enrollFaceId(){ if(!window.PublicKeyCredential||!navigator.credentials){ alert('Face ID passkeys are not supported in this browser.'); return false; } var userId=new Uint8Array(16); crypto.getRandomValues(userId); var cred=await navigator.credentials.create({ publicKey:{ challenge:randomChallenge(), rp:{name:'Pocket Ledger',id:window.location.hostname}, user:{id:userId,name:'pocket-ledger-user',displayName:'Pocket Ledger'}, pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}], authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'}, timeout:60000, attestation:'none' } }); if(!cred||!cred.rawId) return false; localStorage.setItem(PASSKEY_ID_KEY, bufToB64Url(cred.rawId)); localStorage.setItem(FACEID_ENABLED_KEY,'true'); syncSecurityUi(); return true; }
+  async function verifyFaceId(){ var rawIdB64=localStorage.getItem(PASSKEY_ID_KEY); if(!rawIdB64||!window.PublicKeyCredential||!navigator.credentials) return false; var assertion=await navigator.credentials.get({ publicKey:{ challenge:randomChallenge(), rpId:window.location.hostname, allowCredentials:[{type:'public-key',id:b64UrlToBuf(rawIdB64),transports:['internal']}], userVerification:'required', timeout:60000 } }); return !!(assertion && assertion.rawId); }
+  async function submitPinIfReady(){ var code=getEnteredPin(); if(code.length<4) return; var ok=await verifyPinInput(code); if(ok){ unlockWithTear(); } else { if(lockErrEl) lockErrEl.textContent='Incorrect PIN. Try again.'; if(pinBoxesEl){ pinBoxesEl.classList.remove('shake'); void pinBoxesEl.offsetWidth; pinBoxesEl.classList.add('shake'); } clearPinBoxes(true); } }
+
+  pinInputs.forEach(function(inp,idx){
+    inp.addEventListener('input', function(){ var digits=inp.value.replace(/\D/g,''); inp.value=digits?digits.slice(-1):''; inp.classList.toggle('filled',!!inp.value); if(lockErrEl) lockErrEl.textContent=''; if(inp.value && idx<pinInputs.length-1) pinInputs[idx+1].focus(); if(idx===pinInputs.length-1 && inp.value) submitPinIfReady(); });
+    inp.addEventListener('keydown', function(e){ if(e.key==='Backspace' && !inp.value && idx>0){ pinInputs[idx-1].value=''; pinInputs[idx-1].classList.remove('filled'); pinInputs[idx-1].focus(); } });
+    inp.addEventListener('paste', function(e){ var text=(e.clipboardData&&e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4); if(!text) return; e.preventDefault(); for(var i=0;i<pinInputs.length;i++){ pinInputs[i].value=text[i]||''; pinInputs[i].classList.toggle('filled',!!pinInputs[i].value); } if(text.length===4) submitPinIfReady(); else if(pinInputs[text.length]) pinInputs[text.length].focus(); });
+  });
+
+  if(faceIdToggle){ faceIdToggle.addEventListener('change', async function(e){ if(e.target.checked){ try{ var ok=await enrollFaceId(); if(!ok) e.target.checked=false; else if(securityHint) securityHint.textContent='Face ID enabled.'; }catch(err){ e.target.checked=false; alert('Face ID setup cancelled or unavailable.'); } } else { localStorage.setItem(FACEID_ENABLED_KEY,'false'); syncSecurityUi(); if(securityHint) securityHint.textContent='Face ID disabled.'; } }); }
+  if(pinLockToggle){ pinLockToggle.addEventListener('change', function(e){ if(e.target.checked && !localStorage.getItem(PIN_HASH_KEY)){ e.target.checked=false; if(newPinInput) newPinInput.focus(); if(securityHint) securityHint.textContent='Enter a 4-digit PIN and tap "Save / Change PIN" first.'; return; } localStorage.setItem(PIN_ENABLED_KEY, e.target.checked?'true':'false'); syncSecurityUi(); if(securityHint) securityHint.textContent=e.target.checked?'PIN lock enabled.':'PIN lock disabled.'; }); }
+  if($('savePinBtn')){ $('savePinBtn').addEventListener('click', async function(){ var raw=(newPinInput?newPinInput.value:'').replace(/\D/g,''); if(raw.length!==4){ alert('Please enter a 4-digit numeric PIN.'); if(newPinInput) newPinInput.focus(); return; } var hashed=await hashPin(raw); localStorage.setItem(PIN_HASH_KEY,hashed); localStorage.setItem(PIN_ENABLED_KEY,'true'); if(newPinInput) newPinInput.value=''; syncSecurityUi(); if(securityHint) securityHint.textContent='PIN saved and enabled.'; alert('4-digit PIN saved.'); }); }
+  if($('disablePinBtn')){ $('disablePinBtn').addEventListener('click', function(){ if(!confirm('Remove your saved PIN?')) return; localStorage.removeItem(PIN_HASH_KEY); localStorage.setItem(PIN_ENABLED_KEY,'false'); syncSecurityUi(); if(securityHint) securityHint.textContent='PIN removed.'; }); }
+  if($('testLockBtn')){ $('testLockBtn').addEventListener('click', function(){ if(!hasAnyLockConfigured()){ alert('Set a 4-digit PIN or enable Face ID first.'); return; } lockWithTear(true); }); }
+  if(unlockFaceIdBtn){ unlockFaceIdBtn.addEventListener('click', async function(){ if(!isFaceIdConfigured()){ if(lockErrEl) lockErrEl.textContent='Face ID is not enabled. Enter your PIN or tap Forgot PIN?.'; return; } if(lockErrEl) lockErrEl.textContent=''; try{ var ok=await verifyFaceId(); if(ok) unlockWithTear(); else if(lockErrEl) lockErrEl.textContent='Face ID did not match. Try again or enter PIN.'; }catch(err){ if(lockErrEl) lockErrEl.textContent='Face ID cancelled or failed.'; } }); }
+  if(forgotPinBtn){ forgotPinBtn.addEventListener('click', async function(){ if(isFaceIdConfigured()){ if(confirm('Reset PIN using Face ID verification?')){ try{ var verified=await verifyFaceId(); if(!verified){ if(lockErrEl) lockErrEl.textContent='Face ID verification failed.'; return; } var nextPin=prompt('Enter a new 4-digit PIN:'); if(nextPin===null) return; var clean=nextPin.replace(/\D/g,''); if(clean.length!==4){ alert('PIN must be exactly 4 digits.'); return; } localStorage.setItem(PIN_HASH_KEY, await hashPin(clean)); localStorage.setItem(PIN_ENABLED_KEY,'true'); syncSecurityUi(); unlockWithTear(); alert('PIN updated successfully.'); }catch(err){ if(lockErrEl) lockErrEl.textContent='Could not verify Face ID for PIN reset.'; } } return; } if(confirm('No backend is used for PIN recovery. Reset and disable the saved PIN on this device?')){ localStorage.removeItem(PIN_HASH_KEY); localStorage.setItem(PIN_ENABLED_KEY,'false'); syncSecurityUi(); if(!hasAnyLockConfigured()) unlockWithTear(); else { clearPinBoxes(false); if(lockErrEl) lockErrEl.textContent='PIN reset. Use Face ID to unlock or set a new PIN in Settings.'; } } }); }
+  if(lockNowBtn){ lockNowBtn.addEventListener('click', function(){ lockWithTear(true); }); }
+  document.addEventListener('visibilitychange', function(){ if(document.hidden && hasAnyLockConfigured()) lockWithTear(false); });
+
+  /* ---------- preferences ---------- */
+  $('skipSplashToggle').addEventListener('change', function(e){ localStorage.setItem(SKIP_SPLASH_KEY, e.target.checked?'true':'false'); });
+  $('riftToggle').addEventListener('change', function(e){ localStorage.setItem(RIFT_ENABLED_KEY, e.target.checked?'true':'false'); });
+
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+
+  curInput.value=state.cur; updateMainWordCounter(); updatePdfRangeUI(); syncSecurityUi(); render(); updateOnlineStatus();
+})();
+</script>
+</body>
+</html>
