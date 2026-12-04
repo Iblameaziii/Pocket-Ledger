@@ -364,7 +364,7 @@ input[type=number]{-moz-appearance:textfield}
 .toggle-row input[type="checkbox"]{width:20px;height:20px;accent-color:var(--txt);cursor:pointer;}
 .info-box{background:var(--panel2);border-radius:10px;padding:12px;font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px;}
 
-/* ---------- Passcode + Face ID Lock Screen (Reference Layout) ---------- */
+/* ---------- Passcode + Face ID Lock Screen ---------- */
 .lock-backdrop{
   position:fixed;inset:0;z-index:1250;background:var(--bg);
   display:none;align-items:center;justify-content:center;padding:24px 20px;
@@ -455,7 +455,7 @@ input[type=number]{-moz-appearance:textfield}
   color:var(--txt);border-radius:9px;padding:8px 10px;font:inherit;font-size:13px;outline:none;
 }
 
-/* ---------- iOS / iPhone 17 Pro Max Safe PDF Preview & Print Modal ---------- */
+/* ---------- iOS PDF Preview & Print Modal ---------- */
 .pdf-modal-backdrop{
   position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:1300;
   display:none;align-items:center;justify-content:center;padding:12px;
@@ -468,10 +468,12 @@ input[type=number]{-moz-appearance:textfield}
   width:100%;max-width:680px;max-height:92vh;
   background:#1a1a1a;border:1px solid var(--line);border-radius:16px;
   display:flex;flex-direction:column;overflow:hidden;
+  -webkit-overflow-scrolling:touch;
 }
 .pdf-modal-bar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--line);
+  flex:none;
 }
 .pdf-modal-title{
   font-size:15px;font-weight:700;color:var(--txt);
@@ -489,11 +491,14 @@ input[type=number]{-moz-appearance:textfield}
   background:var(--panel2);color:var(--txt);border:1px solid var(--line);
 }
 .pdf-preview-scroll{
-  flex:1;overflow:auto;-webkit-overflow-scrolling:touch;
+  flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;
   padding:14px;background:#3a3a3a;
+  touch-action:pan-x pan-y;
+  overscroll-behavior:contain;
+  min-height:0;
 }
 
-/* ---------- PDF STATEMENT DOCUMENT & WATERMARK ---------- */
+/* ---------- PDF STATEMENT DOCUMENT ---------- */
 .pdf-sheet{
   position:relative;
   background:#ffffff;
@@ -804,14 +809,12 @@ input[type=number]{-moz-appearance:textfield}
     </div>
   </div>
 
-  <!-- Entry Date Selector -->
   <div class="daybar">
     <button class="nav" id="prev" aria-label="Previous day">‹</button>
     <input type="date" id="day" class="date-input">
     <button class="nav" id="next" aria-label="Next day">›</button>
   </div>
 
-  <!-- Add Transaction Panel -->
   <div class="panel">
     <div class="seg" id="typeSeg">
       <button data-type="in" class="active">Inflow (+)</button>
@@ -860,7 +863,6 @@ input[type=number]{-moz-appearance:textfield}
     <div class="hint" id="addHint">Adds inflow to selected account</div>
   </div>
 
-  <!-- Recent Preview -->
   <div class="listhead">
     <h2>Recent Activity</h2>
     <button class="link-btn" id="viewAllLink">View All →</button>
@@ -1095,7 +1097,7 @@ input[type=number]{-moz-appearance:textfield}
     return isFaceIdConfigured() || isPinConfigured();
   }
 
-  /* Splash Screen Controller (2 seconds total, rolls into lock if configured) */
+  /* Splash Screen Controller */
   var splashShownAt = Date.now();
   var splashNotes = [
     "Reconciling your balances\u2026",
@@ -1117,30 +1119,34 @@ input[type=number]{-moz-appearance:textfield}
     splashNoteEl.textContent = splashNotes[Math.floor(Math.random() * splashNotes.length)];
   }
 
+  function prefersReducedMotion(){
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
   function hideSplash(){
     var s = document.getElementById('splash');
     if(!s || s.dataset.done) return;
     s.dataset.done = '1';
     var wait = Math.max(0, 2000 - (Date.now() - splashShownAt));
     setTimeout(function(){
-      if(prefersReducedMotion() || typeof Rift === 'undefined'){
+      if(hasAnyLockConfigured()){
+        // lock configured: regular flash screen, then show lock (no tear on splash)
         s.classList.add('gone');
-        if(hasAnyLockConfigured() && typeof window.__openPocketLock === 'function'){
+        if(typeof window.__openPocketLock === 'function'){
           window.__openPocketLock(true);
         }
-        setTimeout(function(){
-          s.classList.add('hide');
-        }, 360);
+        setTimeout(function(){ s.classList.add('hide'); }, 360);
+        return;
+      }
+      // no lock: tear open instead of splash fade
+      if(prefersReducedMotion() || typeof Rift === 'undefined'){
+        s.classList.add('gone');
+        setTimeout(function(){ s.classList.add('hide'); }, 360);
         return;
       }
       Rift.play(
         function(){ s.classList.add('gone'); },
-        function(){
-          s.classList.add('hide');
-          if(hasAnyLockConfigured() && typeof window.__openPocketLock === 'function'){
-            window.__openPocketLock(true);
-          }
-        }
+        function(){ s.classList.add('hide'); }
       );
     }, wait);
   }
@@ -1308,7 +1314,7 @@ input[type=number]{-moz-appearance:textfield}
   }
   noteEl.addEventListener('input', updateMainWordCounter);
 
-  /* Navigation & Drawer Logic with Smooth View Fade */
+  /* Navigation & Drawer Logic */
   var drawer = $('drawer'), backdrop = $('drawerBackdrop'), pageTitle = $('pageTitle');
   var viewTitles = {
     dashboard: 'Dashboard',
@@ -1325,10 +1331,9 @@ input[type=number]{-moz-appearance:textfield}
   $('closeDrawer').addEventListener('click', closeDrawer);
   backdrop.addEventListener('click', closeDrawer);
 
-  /* ---------- Rift transition: the screen collapses into a glowing pixel
-     tear, flares white, then tears open onto the next tab ---------- */
+  /* ---------- Rift transition ---------- */
   var Rift = (function(){
-    var DURATION = 1150;                     // total ms, tweak to taste
+    var DURATION = 1150;
     var DARK = '#121212';
     var GLOW = ['#ffffff', '#ffffff', '#cccccc', '#999999'];
     var canvas = null, ctx = null, running = false, rafId = 0, safetyTimer = 0;
@@ -1509,10 +1514,6 @@ input[type=number]{-moz-appearance:textfield}
     });
     target.classList.add('rift-in', 'active');
     render();
-  }
-
-  function prefersReducedMotion(){
-    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
   function switchViewFade(viewName){
@@ -2088,12 +2089,14 @@ input[type=number]{-moz-appearance:textfield}
   function openPdfModal(htmlStr){
     pdfPrintRoot.innerHTML = htmlStr;
     pdfModalBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
     var scrollBox = $('pdfPreviewScroll');
     if(scrollBox) scrollBox.scrollTop = 0;
   }
 
   function closePdfModal(){
     pdfModalBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
   }
 
   function triggerSafePrint(){
@@ -2445,6 +2448,29 @@ input[type=number]{-moz-appearance:textfield}
   }
   window.__openPocketLock = function(autoFocusPin){ setLocked(true, autoFocusPin); };
 
+  // tear animation helpers for lock/unlock transitions
+  function unlockWithTear(){
+    if(prefersReducedMotion() || typeof Rift === 'undefined'){
+      setLocked(false, false);
+      return;
+    }
+    Rift.play(
+      function(){ setLocked(false, false); },
+      function(){}
+    );
+  }
+
+  function lockWithTear(autoFocusPin){
+    if(prefersReducedMotion() || typeof Rift === 'undefined'){
+      setLocked(true, !!autoFocusPin);
+      return;
+    }
+    Rift.play(
+      function(){ setLocked(true, !!autoFocusPin); },
+      function(){}
+    );
+  }
+
   async function enrollFaceId(){
     if(!window.PublicKeyCredential || !navigator.credentials){
       alert('Face ID passkeys are not supported in this browser.');
@@ -2507,7 +2533,7 @@ input[type=number]{-moz-appearance:textfield}
     if(code.length < 4) return;
     var ok = await verifyPinInput(code);
     if(ok){
-      setLocked(false, false);
+      unlockWithTear();
     } else {
       if(lockErrEl) lockErrEl.textContent = 'Incorrect PIN. Try again.';
       if(pinBoxesEl){
@@ -2629,7 +2655,7 @@ input[type=number]{-moz-appearance:textfield}
         alert('Set a 4-digit PIN or enable Face ID above first.');
         return;
       }
-      setLocked(true, true);
+      lockWithTear(true);
     });
   }
 
@@ -2643,7 +2669,7 @@ input[type=number]{-moz-appearance:textfield}
       try{
         var ok = await verifyFaceId();
         if(ok){
-          setLocked(false, false);
+          unlockWithTear();
         } else if(lockErrEl){
           lockErrEl.textContent = 'Face ID did not match. Try again or enter PIN.';
         }
@@ -2675,7 +2701,7 @@ input[type=number]{-moz-appearance:textfield}
             localStorage.setItem(PIN_HASH_KEY, await hashPin(clean));
             localStorage.setItem(PIN_ENABLED_KEY, 'true');
             syncSecurityUi();
-            setLocked(false, false);
+            unlockWithTear();
             alert('PIN updated successfully.');
           }catch(err){
             if(lockErrEl) lockErrEl.textContent = 'Could not verify Face ID for PIN reset.';
@@ -2689,7 +2715,7 @@ input[type=number]{-moz-appearance:textfield}
         localStorage.setItem(PIN_ENABLED_KEY, 'false');
         syncSecurityUi();
         if(!hasAnyLockConfigured()){
-          setLocked(false, false);
+          unlockWithTear();
         } else {
           clearPinBoxes(false);
           if(lockErrEl) lockErrEl.textContent = 'PIN reset. Use Face ID to unlock or set a new PIN in Settings.';
@@ -2699,12 +2725,12 @@ input[type=number]{-moz-appearance:textfield}
   }
 
   if(lockNowBtn){
-    lockNowBtn.addEventListener('click', function(){ setLocked(true, true); });
+    lockNowBtn.addEventListener('click', function(){ lockWithTear(true); });
   }
 
   document.addEventListener('visibilitychange', function(){
     if(document.hidden && hasAnyLockConfigured()){
-      setLocked(true, false);
+      lockWithTear(false);
     }
   });
 
