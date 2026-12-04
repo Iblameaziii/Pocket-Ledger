@@ -228,15 +228,38 @@ button,input,select,textarea{touch-action:manipulation;font-family:inherit;}
 #riftCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:1205;display:none;pointer-events:auto;image-rendering:pixelated;image-rendering:crisp-edges;}
 .view.active.rift-in{animation:none;}
 
+/* ---------- mobile-first dashboard wrapper ---------- */
+.dash-layout{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.dash-quick-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:11px 14px;
+}
+.dash-quick-strip .qs-total{font-size:20px;font-weight:700;letter-spacing:-0.6px;font-variant-numeric:tabular-nums;}
+.dash-quick-strip .qs-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;font-size:11.5px;color:var(--muted);font-weight:600;}
+.dash-quick-strip .qs-pills span{background:var(--panel2);border:1px solid var(--line);padding:4px 8px;border-radius:8px;color:var(--txt);font-variant-numeric:tabular-nums;}
+@media(min-width:880px){
+  .dash-quick-strip{display:none;}
+}
+
 /* ---------- bento top grid (Visa Card + Cash/Coin Bars) ---------- */
 .bento-top{
   display:grid;
   grid-template-columns:1fr;
   gap:14px;
-  margin-bottom:16px;
+  margin-bottom:2px;
+  order:2;
 }
+.bento-top > *{min-width:0;}
 @media(min-width:740px){
   .bento-top{grid-template-columns:1.25fr 1fr;}
+}
+@media(min-width:880px){
+  .bento-top{order:1;margin-bottom:4px;}
 }
 .hero-card{
   position:relative;
@@ -340,13 +363,29 @@ button,input,select,textarea{touch-action:manipulation;font-family:inherit;}
   grid-template-columns:1fr;
   gap:14px;
   align-items:start;
+  order:1;
 }
+.dash-grid > *{min-width:0;}
 @media(min-width:880px){
-  .dash-grid{grid-template-columns:1.05fr 1fr;}
+  .dash-grid{grid-template-columns:1.05fr 1fr;order:2;}
+}
+
+/* ---------- fast 1-tap account pills ---------- */
+.acct-pills{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;
+}
+.acct-pills button{
+  background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+  padding:9px 4px;border-radius:10px;font:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:.15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.acct-pills button.active{
+  background:var(--panel3);color:var(--txt);border-color:var(--line-strong);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);
 }
 
 /* ---------- date & filters ---------- */
-.daybar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.daybar{display:flex;gap:8px;align-items:center;margin-bottom:10px;min-width:0;width:100%;}
 .daybar .nav{
   width:40px;height:42px;flex:none;border:1px solid var(--line);
   background:var(--panel);color:var(--txt);border-radius:11px;font-size:19px;line-height:1;cursor:pointer;
@@ -433,7 +472,7 @@ input[type=number]{-moz-appearance:textfield}
 #note{
   width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--txt);
   border-radius:12px;padding:11px 14px;font:inherit;font-size:14px;line-height:1.45;
-  outline:none;resize:vertical;min-height:74px;display:block;
+  outline:none;resize:vertical;min-height:44px;display:block;
 }
 #note:focus{border-color:var(--line-strong);}
 .word-counter{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-top:5px;padding:0 4px;}
@@ -802,6 +841,19 @@ input[type=number]{-moz-appearance:textfield}
         <h1 class="hero-month-title" id="heroMonthTitle">December <span class="yr">2026</span></h1>
       </div>
 
+      <div class="dash-layout">
+      <div class="dash-quick-strip" aria-label="Quick balance summary">
+        <div>
+          <div class="lbl">Total in pocket</div>
+          <div class="qs-total" id="qs-total">AED 0.00</div>
+        </div>
+        <div class="qs-pills">
+          <span id="qs-account">Visa 0</span>
+          <span id="qs-cash">Cash 0</span>
+          <span id="qs-coins">Coins 0</span>
+        </div>
+      </div>
+
       <div class="bento-top">
         <div class="hero-card">
           <div class="visa-hero-inner">
@@ -828,7 +880,7 @@ input[type=number]{-moz-appearance:textfield}
                   <div class="visa-acct-bal" id="b-account">AED 0.00</div>
                 </div>
                 <div class="visa-bottom">
-                  <div class="visa-digits">•••• •••• •••• 7134</div>
+                  <div class="visa-digits">•••• •••• •••• 4821</div>
                   <div class="visa-wordmark">VISA</div>
                 </div>
               </div>
@@ -847,7 +899,7 @@ input[type=number]{-moz-appearance:textfield}
 
           <div class="bar-item">
             <div class="bar-head">
-              <span class="bar-name"><span class="bar-dot cash"></span>Cash</span>
+              <span class="bar-name"><span class="bar-dot cash"></span>Cash Bar</span>
               <span class="bar-val" id="b-cash">AED 0.00</span>
             </div>
             <div class="bar-track"><div class="bar-fill cash" id="bar-cash"></div></div>
@@ -855,7 +907,7 @@ input[type=number]{-moz-appearance:textfield}
 
           <div class="bar-item">
             <div class="bar-head">
-              <span class="bar-name"><span class="bar-dot coins"></span>Coin</span>
+              <span class="bar-name"><span class="bar-dot coins"></span>Coin Bar</span>
               <span class="bar-val" id="b-coins">AED 0.00</span>
             </div>
             <div class="bar-track"><div class="bar-fill coins" id="bar-coins"></div></div>
@@ -877,7 +929,13 @@ input[type=number]{-moz-appearance:textfield}
               <button data-type="transfer">Transfer</button>
             </div>
             <div id="standardMethod">
-              <select id="methodSelect" class="method-select">
+              <div class="acct-pills" id="methodPills" role="group" aria-label="Select account">
+                <button type="button" data-val="account" class="active">Visa</button>
+                <button type="button" data-val="savings">Savings</button>
+                <button type="button" data-val="cash">Cash</button>
+                <button type="button" data-val="coins">Coins</button>
+              </div>
+              <select id="methodSelect" class="method-select" style="display:none;" aria-hidden="true">
                 <option value="account">Account (Visa)</option>
                 <option value="savings">Savings</option>
                 <option value="cash">Cash</option>
@@ -905,7 +963,7 @@ input[type=number]{-moz-appearance:textfield}
               <input id="amount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00">
             </div>
             <div class="desc-box">
-              <textarea id="note" rows="3" placeholder="Add description (optional, up to 1,000 words)…"></textarea>
+              <textarea id="note" rows="1" placeholder="Add description (optional, up to 1,000 words)…"></textarea>
               <div class="word-counter" id="wordCounter">
                 <span>Optional description</span>
                 <span id="wordCountText">0 / 1,000 words</span>
@@ -923,6 +981,7 @@ input[type=number]{-moz-appearance:textfield}
           </div>
           <div id="recentList"></div>
         </div>
+      </div>
       </div>
     </main>
 
@@ -1615,6 +1674,10 @@ input[type=number]{-moz-appearance:textfield}
     updateHeroMonth();
     var b=balances(); var total=b.account+b.savings+b.cash+b.coins;
     totalEl.textContent=fmt(total); totalEl.classList.toggle('neg',total<0);
+    if($('qs-total')) $('qs-total').textContent=fmt(total);
+    if($('qs-account')) $('qs-account').textContent='Visa '+(b.account/100).toFixed(0);
+    if($('qs-cash')) $('qs-cash').textContent='Cash '+(b.cash/100).toFixed(0);
+    if($('qs-coins')) $('qs-coins').textContent='Coins '+(b.coins/100).toFixed(0);
     [[bAcc,b.account],[bSav,b.savings],[bCash,b.cash],[bCoins,b.coins]].forEach(function(pair){ pair[0].textContent=fmt(pair[1]); pair[0].classList.toggle('neg',pair[1]<0); });
     heroTxBadge.textContent = state.txs.length + (state.txs.length===1 ? ' entry' : ' entries');
 
@@ -1649,6 +1712,14 @@ input[type=number]{-moz-appearance:textfield}
     transferMethod.style.display=curType==='transfer'?'block':'none';
   }
 
+  var methodPills=$('methodPills');
+  if(methodPills){
+    methodPills.addEventListener('click', function(e){
+      var btn=e.target.closest('button[data-val]'); if(!btn) return;
+      methodSelect.value=btn.dataset.val;
+      Array.prototype.forEach.call(methodPills.children, function(b){ b.classList.toggle('active', b===btn); });
+    });
+  }
   typeSeg.addEventListener('click', function(e){ var btn=e.target.closest('button[data-type]'); if(!btn) return; curType=btn.dataset.type; Array.prototype.forEach.call(typeSeg.children, function(b){ b.classList.toggle('active', b===btn); }); render(); });
   filterSeg.addEventListener('click', function(e){ var btn=e.target.closest('button[data-scope]'); if(!btn) return; scope=btn.dataset.scope; Array.prototype.forEach.call(filterSeg.children, function(b){ b.classList.toggle('active', b===btn); }); customRange.classList.toggle('show', scope==='custom'); render(); });
   startDateEl.addEventListener('change', render); endDateEl.addEventListener('change', render);
